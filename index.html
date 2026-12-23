@@ -483,6 +483,12 @@ const localStore = {
     this.write(d);
   },
   async deleteSettlement(){ /* الحالة بتتصلح من التطبيق عبر saveBatch + saveOrders */ },
+  async deleteBatch(b){
+    const d = this.read(); if (!d) return;
+    d.orders = d.orders.filter(o => o.batch_id !== b.id);
+    d.batches = d.batches.filter(x => x.id !== b.id);
+    this.write(d);
+  },
   async setDemo(flag){
     const d = this.read() || { orders: [], batches: [], settings: {} };
     d.demo = flag; this.write(d);
@@ -752,7 +758,7 @@ const cloudStore = {
       pending_at_settle: info.pending_at_settle });
     const row = { id: b.settlement_id || uid(), workspace_id: ws, batch_id: b.id,
       expected_amount: Math.round(info.expected || 0), received_amount: Math.round(info.received || 0),
-      status: 'paid', settled_at: new Date().toISOString(), notes };
+      status: 'paid', settled_at: info.settled_at || new Date().toISOString(), notes };
     await this.call('/rest/v1/settlements?on_conflict=id', { method: 'POST', body: [row],
       prefer: 'resolution=merge-duplicates,return=minimal' });
     b.settlement_id = row.id;
@@ -782,6 +788,19 @@ const cloudStore = {
     await this.call('/rest/v1/orders?batch_id=eq.' + b.id, { method: 'PATCH', prefer: 'return=minimal',
       body: { settlement_id: null, status: 'shipped', delivered_at: null } });
     b.settlement_id = null;
+  },
+
+  /* مسح دفعة (ملف مستورد) بكل اللي معاها: أوردراتها ومرتجعاتها وتسويتها */
+  async deleteBatch(b){
+    await this.ensure();
+    const ws = this.workspace.id;
+    const orders = await this.call('/rest/v1/orders?batch_id=eq.' + b.id + '&select=id');
+    const ids = (orders || []).map(o => o.id);
+    if (ids.length) await this.call('/rest/v1/returns?order_id=in.(' + ids.join(',') + ')', { method: 'DELETE', prefer: 'return=minimal' });
+    await this.call('/rest/v1/returns?batch_id=eq.' + b.id, { method: 'DELETE', prefer: 'return=minimal' });
+    await this.call('/rest/v1/orders?batch_id=eq.' + b.id, { method: 'DELETE', prefer: 'return=minimal' });
+    await this.call('/rest/v1/settlements?batch_id=eq.' + b.id, { method: 'DELETE', prefer: 'return=minimal' });
+    await this.call('/rest/v1/order_batches?id=eq.' + b.id, { method: 'DELETE', prefer: 'return=minimal' });
   },
 
   async deleteOrders(ids){
@@ -856,6 +875,7 @@ const Store = {
   saveReturns(o,b){ return cloudStore.saveReturns(o,b); },
   saveSettings(s){ return this.impl.saveSettings(s); },
   deleteOrders(ids){ return this.impl.deleteOrders(ids); },
+  deleteBatch(b){ return this.impl.deleteBatch(b); },
   deleteSettlement(b){ return this.backend === 'cloud' ? cloudStore.deleteSettlement(b) : Promise.resolve(); },
   settingsShared(){ return this.backend === 'cloud' ? cloudStore.settingsShared() : false; },
   resetAll(){ return this.impl.resetAll(); },
@@ -1504,7 +1524,8 @@ function viewSettle(){
 
   return '<div class="wrap">' +
     head(dateFull(b.date), 'تسوية دفعة', (b.label ? esc(b.label) + ' · ' : '') + 'سلّمها ' + esc(b.handed_by) + ' · ' + nf(list.length) + ' أوردر',
-      '<button class="btn quiet" data-act="close-batch">رجوع للدفعات</button>') +
+      '<button class="btn quiet" data-act="close-batch">رجوع للدفعات</button>' +
+      '<button class="btn danger" data-act="batch-del" data-id="' + b.id + '">امسح الدفعة</button>') +
     (b.settled_at ? '<div class="banner" style="border-color:rgba(100,31,50,.35)"><span><b>بتعدّل تسوية محفوظة.</b> ' +
       'الحالة اللي تحت هي المحفوظة دلوقتي — غيّر اللي عايزه واحفظ، والتسوية هتتحدّث على طول للشريك. ' +
       'ولو عايز تلغيها خالص، اقفلها وامسحها من «المطابقة».</span></div>' : '') +
@@ -1677,7 +1698,9 @@ function reconDetail(b){
         ? '<button class="btn quiet sm" data-act="open-settle" data-id="' + b.id + '">عدّل التسوية</button>' +
           '<button class="btn danger sm" data-act="settle-del" data-id="' + b.id + '">امسح التسوية</button>'
         : '<button class="btn sm" data-act="open-settle" data-id="' + b.id + '">افتح التسوية</button>') +
+      '<button class="btn danger sm" data-act="batch-del" data-id="' + b.id + '">امسح الدفعة</button>' +
     '</div>' +
+    '<div class="muted" style="margin-top:10px">«امسح الدفعة» بتشيل الملف اللي استوردته وكل أوردراته وتسويته ومرتجعاته — للفايل الغلط. ينفع ترجّعها بـ«تراجع».</div>' +
   '</div>';
 }
 
@@ -2148,6 +2171,7 @@ async function deleteSettlementFlow(b){
   } catch (e) { toast('مش قادر أمسح التسوية: ' + (e.message || e)); return; }
   Object.assign(b, cleared);
   reverted.forEach(r => { const cur = DB.orders.find(x => x.id === r.id); if (cur) Object.assign(cur, r); });
+  if (UI.batchId === b.id) { UI.batchId = null; UI.marks = {}; }
   render();
   toast('اتمسحت تسوية ' + dateLabel(b.date) + ' · الأوردرات رجعت مع الشركة', () => restoreSettlement(snap));
 }
@@ -2158,7 +2182,8 @@ async function restoreSettlement(snap){
     await Store.saveBatch(b);
     if (Store.backend === 'cloud') {
       const sid = await Store.saveSettlement(b, { expected: snap.cash, received: snap.cash,
-        company_delivered: b.company_delivered, company_returned: b.company_returned, pending_at_settle: b.pending_at_settle });
+        company_delivered: b.company_delivered, company_returned: b.company_returned,
+        pending_at_settle: b.pending_at_settle, settled_at: b.settled_at });
       snap.orders.forEach(o => { if (o.status !== 'pending') o.settlement_id = sid; });
       await Store.saveOrders(snap.orders);
       await Store.saveReturns(snap.orders.filter(o => o.status === 'returned'), b.id, true);
@@ -2170,6 +2195,59 @@ async function restoreSettlement(snap){
   if (live) Object.assign(live, b); else DB.batches.push(b);
   snap.orders.forEach(o => { const cur = DB.orders.find(x => x.id === o.id); if (cur) Object.assign(cur, o); });
   render(); toast('رجعت تسوية ' + dateLabel(b.date));
+}
+
+/* ------------------------- مسح دفعة (ملف مستورد) ------------------------- */
+async function deleteBatchFlow(b){
+  if (!b) return;
+  const orders = ordersOfBatch(b.id).map(o => Object.assign({}, o));
+  const st = batchStats(b);
+  const still = orders.length - st.delivered - st.returned;
+  const label = b.label || dateLabel(b.date);
+  const lines = [
+    'هتمسح الدفعة «' + label + '» وكل اللي معاها:',
+    '• ' + orders.length + ' أوردر (' + st.delivered + ' اتسلّم · ' + st.returned + ' مرتجع · ' + still + ' لسه)',
+    b.settled_at ? '• التسوية بتاعتها — الكاش ' + moneyShort(st.cash) + ' ج.م' : '• الدفعة لسه ما اتسوّتش، مفيش تسوية',
+    st.returned ? '• ' + st.returned + ' سطر مرتجع' : null,
+    '',
+    'الأوردرات هتتمسح من النظام نهائيًا، ومش هترجع لقائمة الانتظار.',
+    'ينفع ترجّع كل حاجة بـ«تراجع» بعد المسح.',
+    'تمام؟'
+  ].filter(x => x !== null);
+  if (!confirm(lines.join('\n'))) return;
+
+  const snap = { batch: Object.assign({}, b), orders, cash: st.cash };
+  try { await Store.deleteBatch(b); }
+  catch (e) { toast('مش قادر أمسح الدفعة: ' + (e.message || e)); return; }
+  DB.batches = DB.batches.filter(x => x.id !== b.id);
+  DB.orders = DB.orders.filter(o => o.batch_id !== b.id);
+  if (UI.batchId === b.id) { UI.batchId = null; UI.marks = {}; }
+  if (UI.reconId === b.id) UI.reconId = null;
+  render();
+  toast('اتمسحت ' + label + ' · ' + orders.length + ' أوردر', () => restoreBatch(snap));
+}
+
+async function restoreBatch(snap){
+  const b = Object.assign({}, snap.batch);
+  const orders = snap.orders.map(o => Object.assign({}, o, { _loaded: false }));
+  try {
+    await Store.saveBatch(b);
+    if (Store.backend === 'cloud' && b.settled_at) {
+      const sid = await Store.saveSettlement(b, { expected: snap.cash, received: snap.cash,
+        company_delivered: b.company_delivered, company_returned: b.company_returned,
+        pending_at_settle: b.pending_at_settle, settled_at: b.settled_at });
+      orders.forEach(o => { if (o.status !== 'pending') o.settlement_id = sid; });
+      await Store.saveOrders(orders);
+      await Store.saveReturns(orders.filter(o => o.status === 'returned'), b.id, true);
+    } else {
+      await Store.saveOrders(orders);
+    }
+  } catch (e) { toast('مش قادر أرجّع الدفعة: ' + (e.message || e)); return; }
+  const live = batchOf(b.id);
+  if (live) Object.assign(live, b); else DB.batches.push(b);
+  orders.forEach(o => { const cur = DB.orders.find(x => x.id === o.id); if (cur) Object.assign(cur, o); else DB.orders.push(o); });
+  render();
+  toast('رجعت ' + (b.label || dateLabel(b.date)) + ' · ' + orders.length + ' أوردر');
 }
 /* ------------------------------ تصدير ------------------------------ */
 function csvCell(v){ const s = String(v == null ? '' : v); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }
@@ -2684,7 +2762,7 @@ async function onAction(act, el){
       catch (ex) { toast(ex.message || 'مش قادر أغير الكود'); }
       break;
     }
-    case 'go': UI.route = el.dataset.route; UI.search = ''; render(); break;
+    case 'go': UI.route = el.dataset.route; UI.search = ''; UI.batchId = null; UI.marks = {}; render(); break;
     case 'pick': $('file').click(); break;
     case 'cancel-import': UI.imp = { result: null, error: null, fileName: null }; render(); break;
     case 'commit-import': await commitImport(el.dataset.mode); break;
@@ -2746,6 +2824,11 @@ async function onAction(act, el){
     case 'manual-cancel': UI.man = blankManual(); render(); break;
     case 'manual-edit': editManual(el.dataset.id); break;
     case 'order-del': await deleteOrder(el.dataset.id); break;
+    case 'batch-del': {
+      const b = batchOf(el.dataset.id);
+      if (b) await deleteBatchFlow(b);
+      break;
+    }
     case 'settle-del': {
       const b = batchOf(el.dataset.id);
       if (b) await deleteSettlementFlow(b);
@@ -2787,7 +2870,7 @@ async function onAction(act, el){
 
 document.addEventListener('click', async (e) => {
   const nav = e.target.closest('#nav a');
-  if (nav) { UI.route = nav.dataset.route; UI.search = ''; render(); return; }
+  if (nav) { UI.route = nav.dataset.route; UI.search = ''; UI.batchId = null; UI.marks = {}; render(); return; }
   if (e.target.closest('#btnSettings')) { UI.route = 'settings'; UI.settingsMsg = ''; render(); return; }
   if (e.target.closest('#btnOut')) { logout(); return; }
   const rp = e.target.closest('tr[data-rowpick]');
