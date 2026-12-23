@@ -1520,7 +1520,7 @@ function viewSettle(){
   list.forEach(o => { counts[markOf(o)] = (counts[markOf(o)] || 0) + 1; });
   const val = { delivered: 0, returned: 0, still: 0 };
   list.forEach(o => { val[markOf(o)] += o.amount; });
-  const cash = val.delivered - counts.delivered * DB.settings.fee_delivered - counts.returned * DB.settings.fee_return;
+  const cash = val.delivered - (counts.delivered + counts.returned) * shipFee();
 
   return '<div class="wrap">' +
     head(dateFull(b.date), 'تسوية دفعة', (b.label ? esc(b.label) + ' · ' : '') + 'سلّمها ' + esc(b.handed_by) + ' · ' + nf(list.length) + ' أوردر',
@@ -2398,45 +2398,6 @@ function backup(){
 }
 
 /* =========================================================================
-   12. الدخول والخروج
-   ========================================================================= */
-function persistSession(user){
-  const base = (Store.backend === 'cloud' && cloudStore.session) ? Object.assign({}, cloudStore.session) : {};
-  base.user = user;
-  LS.set(SES_KEY, base);
-}
-async function boot(){
-  const d = await Store.load();
-  DB.orders = d.orders || [];
-  DB.batches = d.batches || [];
-  DB.settings = Object.assign({}, DEFAULT_SETTINGS, d.settings || {});
-  DB.months = d.months || [];
-  DB.demo = !!d.demo;
-  if (USER && Store.backend === 'cloud' && cloudStore.session && cloudStore.session.user) {
-    if (!USER.name || USER.name === 'الشريك') USER.name = cloudStore.session.user.name || USER.name || 'الشريك';
-    if (!USER.role) USER.role = cloudStore.session.user.role || '';
-  }
-}
-function showLogin(){
-  const t = DB.orders.length ? totals() : null;
-  const stats = $('paneStats');
-  if (stats) stats.style.display = t ? 'flex' : 'none';
-  if (t) {
-    const m = monthsSeries().slice(-1)[0];
-    $('psOrders').textContent = nf(m ? (m.handed || m.orders || 0) : t.handed);
-    $('psDelivered').textContent = nf(t.delivered);
-    $('psPending').textContent = nf(t.pending);
-  }
-  renderAuth();
-}
-function logout(){
-  try { Store.signOut(); } catch (e) {}
-  USER = null; LS.del(SES_KEY);
-  UI.route = 'home'; UI.batchId = null; UI.marks = {}; UI.search = ''; UI.reconId = null;
-  showLogin();
-}
-
-/* =========================================================================
    11. الدخول والخروج
    ========================================================================= */
 function persistSession(user){
@@ -2449,6 +2410,7 @@ async function boot(){
   DB.orders = d.orders || [];
   DB.batches = d.batches || [];
   DB.settings = Object.assign({}, DEFAULT_SETTINGS, d.settings || {});
+  delete DB.settings.fee_delivered; delete DB.settings.fee_return;
   DB.months = d.months || [];
   DB.demo = !!d.demo;
 }
