@@ -61,6 +61,9 @@ a{color:inherit}
 .tabs a{font-size:13.5px;color:var(--ink2);text-decoration:none;padding:6px 0;border-bottom:1px solid transparent;white-space:nowrap;cursor:pointer}
 .tabs a:hover{color:var(--ink)}
 .tabs a[aria-current="true"]{color:var(--burgundy);border-bottom-color:var(--burgundy)}
+.tabs a{display:inline-flex;align-items:center;gap:6px}
+.tabs a svg{width:12px;height:12px;flex:none;opacity:.55}
+.tabs a[aria-current="true"] svg{opacity:1}
 .who{display:flex;align-items:center;gap:12px;font-size:12px;color:var(--ink3);flex:none}
 .who b{font-weight:600;color:var(--ink);font-size:12.5px}
 .who .sep{width:1px;height:18px;background:var(--line)}
@@ -169,7 +172,35 @@ td .num{font-variant-numeric:tabular-nums}
 .inp[type="number"]{text-align:right}
 textarea.inp{height:auto;min-height:76px;padding:10px 2px;resize:vertical;line-height:1.6}
 .card{border:1px solid var(--line);padding:28px;background:rgba(255,255,255,.18)}
+
+/* login: eye toggle + join door */
+.field.pw{position:relative}
+.inp.pw{padding-inline-start:42px}
+.peye{position:absolute;inset-inline-start:0;bottom:5px;background:none;border:0;padding:7px;color:var(--ink3);cursor:pointer;line-height:0;border-radius:1px}
+.peye:hover{color:var(--burgundy)}
+.or-line{display:flex;align-items:center;gap:14px;margin:26px 0 20px;color:var(--ink3);font-size:11px}
+.or-line::before,.or-line::after{content:"";flex:1;height:1px;background:var(--line)}
+.door{border:1px solid rgba(100,31,50,.4);background:rgba(100,31,50,.035);padding:16px 18px;cursor:pointer;
+  display:flex;align-items:center;gap:14px;transition:background .18s,border-color .18s;width:100%;text-align:start;font:inherit;color:inherit}
+.door:hover{background:rgba(100,31,50,.075);border-color:var(--burgundy)}
+.door .dt{display:block;font-size:13.5px;font-weight:600;color:var(--burgundy)}
+.door .ds{display:block;font-size:11.5px;color:var(--ink2);margin-top:3px;line-height:1.6}
+.door .arr{margin-inline-start:auto;color:var(--burgundy);flex:none;line-height:0}
+.backlink{display:inline-flex;align-items:center;gap:7px;background:none;border:0;padding:0;font:inherit;
+  font-size:12.5px;color:var(--ink2);cursor:pointer;margin-top:20px}
+.backlink:hover{color:var(--burgundy)}
 .card.flat{background:transparent}
+.card.slim{padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 26px}
+.fgrid .full{grid-column:1 / -1}
+.total-line{display:flex;align-items:baseline;justify-content:space-between;border-top:1px solid var(--hair);margin-top:6px;padding-top:14px}
+.total-line b{font-family:Playfair,Georgia,serif;font-size:26px;color:var(--burgundy);font-variant-numeric:tabular-nums}
+.rowbtn{background:none;border:0;padding:4px 6px;color:var(--ink3);cursor:pointer;line-height:0;border-radius:1px}
+.rowbtn:hover{color:var(--bad)}
+.rowbtn.edit:hover{color:var(--burgundy)}
+td.acts{width:1%;white-space:nowrap;text-align:left}
+tr.sel{background:rgba(100,31,50,.045)}
+tr[data-rowpick]{cursor:pointer}
 .card>h3{font-size:14px;font-weight:600;margin:0 0 18px;display:flex;justify-content:space-between;align-items:baseline}
 .card>h3 span{font-size:11.5px;color:var(--ink3);font-weight:400}
 .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
@@ -212,8 +243,12 @@ textarea.inp{height:auto;min-height:76px;padding:10px 2px;resize:vertical;line-h
 /* toast */
 #toast{position:fixed;inset-inline-start:50%;bottom:28px;transform:translateX(-50%) translateY(20px);
   background:var(--burgundy);color:#F7F1E7;font-size:13px;padding:12px 22px;border-radius:1px;opacity:0;
-  pointer-events:none;transition:opacity .25s,transform .25s;z-index:80;max-width:calc(100vw - 40px);text-align:center}
-#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+  pointer-events:none;transition:opacity .25s,transform .25s;z-index:80;max-width:calc(100vw - 40px);text-align:center;
+  display:flex;align-items:center;justify-content:center;gap:4px}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto}
+#toast .tact{background:none;border:0;border-inline-start:1px solid rgba(247,241,231,.4);margin-inline-start:14px;
+  padding:0 0 0 14px;color:#F7F1E7;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;
+  text-decoration:underline;text-underline-offset:3px}
 
 .settle-bar{position:sticky;bottom:0;background:var(--field);border-top:1px solid var(--line);padding:14px 0;
   display:flex;align-items:center;justify-content:space-between;gap:20px;z-index:15;flex-wrap:wrap}
@@ -271,6 +306,9 @@ tbody tr{animation:rise .45s cubic-bezier(.22,1,.36,1) both}
   .who span.lbl{display:none}
   .actions{width:100%}
   .seg button{padding:6px 7px;font-size:11px}
+  .fgrid{grid-template-columns:1fr;gap:0}
+  .tabs a{gap:5px}
+  .tabs a svg{width:11px;height:11px}
   .ho-bar{display:flex}
 }
 </style>
@@ -311,6 +349,7 @@ tbody tr{animation:rise .45s cubic-bezier(.22,1,.36,1) both}
       <nav class="tabs" id="nav">
         <a data-route="home">لوحة الشهر</a>
         <a data-route="import">استيراد</a>
+        <a data-route="manual"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3.2v9.6M3.2 8h9.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>أوردر يدوي</a>
         <a data-route="handover">تسليم دفعة</a>
         <a data-route="settle">تسوية</a>
         <a data-route="pending">قيد الانتظار</a>
@@ -391,7 +430,7 @@ const LS = {
 const CFG_KEY = 'giulia-cfg-v1', SES_KEY = 'giulia-session-v1', DB_KEY = 'giulia-db-v2';
 
 const DEFAULT_SETTINGS = {
-  fee_delivered: 35, fee_return: 20,
+  fee_shipping: 100,
   owner_name: 'عبدالرحمن', partner_name: 'الشريك',
   company_name: 'جيوليا', currency: 'ج.م'
 };
@@ -438,6 +477,12 @@ const localStore = {
     this.write(d);
     return d.settings;
   },
+  async deleteOrders(ids){
+    const d = this.read(); if (!d) return;
+    d.orders = d.orders.filter(o => !ids.includes(o.id));
+    this.write(d);
+  },
+  async deleteSettlement(){ /* الحالة بتتصلح من التطبيق عبر saveBatch + saveOrders */ },
   async setDemo(flag){
     const d = this.read() || { orders: [], batches: [], settings: {} };
     d.demo = flag; this.write(d);
@@ -461,7 +506,7 @@ const SUPABASE = {
   url: 'https://rdginyolumrklusirhyo.supabase.co',
   key: 'sb_publishable_amHiBZDIGYA_lAabXzGYLw_7zAZPWyM'
 };
-const APP_CONFIG = { fee_delivered: 35, fee_return: 20 };
+const APP_CONFIG = { fee_shipping: 100 };
 
 const cloudStore = {
   session: null,
@@ -533,6 +578,32 @@ const cloudStore = {
     return this.session.user;
   },
 
+  /* جلسة مجهولة للشريك: كود + اسم، من غير إيميل ولا باسورد */
+  async signInAnonymously(){
+    const d = await this.call('/auth/v1/signup', { method: 'POST', token: this.cfg().key, body: {} });
+    const tok = d && d.access_token;
+    if (!tok) throw new Error('الدخول بالكود محتاج تفعيل Anonymous sign-ins على السيرفر.');
+    const u = (d && d.user) || {};
+    this.saveSession({ access_token: tok, refresh_token: d.refresh_token,
+      expires_at: Date.now() + (d.expires_in || 3600) * 1000,
+      user: { id: u.id, email: '', name: '', role: '' } });
+    return this.session.user;
+  },
+  async joinAnonymously(code, name){
+    await this.signInAnonymously();
+    const ws = await this.joinWorkspace(code);
+    const nm = String(name || '').trim();
+    if (nm) {
+      try { await this.call('/rest/v1/profiles?id=eq.' + this.session.user.id, { method: 'PATCH',
+        body: { full_name: nm }, prefer: 'return=minimal' }); } catch (e) {}
+    }
+    this.session.user.name = nm || 'الشريك';
+    this.saveSession(this.session);
+    this.workspace = Object.assign({}, ws, { role: 'member' });
+    this.wsSettings = (ws && ws.settings && typeof ws.settings === 'object' && !Array.isArray(ws.settings)) ? ws.settings : null;
+    return ws;
+  },
+
   async signOut(){ this.session = null; this.workspace = null; this.members = []; LS.del(SES_KEY); },
 
   /* ----------------------------- مساحة العمل ---------------------------- */
@@ -568,6 +639,10 @@ const cloudStore = {
     this.profiles = pmap;
     const me = this.members.find(m => this.session && m.user_id === this.session.user.id);
     if (me) { this.workspace.role = me.role; if (this.session.user) this.session.user.role = me.role; }
+    if (me && this.session && this.session.user && (!this.session.user.name || this.session.user.name === 'الشريك') && me.name) {
+      this.session.user.name = me.name;
+      this.saveSession(this.session);
+    }
     return this.members;
   },
   nameOf(uid){ const p = this.profiles[uid]; return p ? (p.full_name || p.email) : '—'; },
@@ -616,7 +691,9 @@ const cloudStore = {
       else if (o.status === 'shipped') status = (b && b.settled_at) ? 'pending' : 'out';
       else status = 'new';
       return { id: o.id, num: o.order_no, name: o.customer_name, phone: o.customer_phone,
-        city: o.city || o.governorate || '', amount: Number(o.total_amount) || 0,
+        city: o.city || o.governorate || '', address: o.address || '', product: o.product_name || '',
+        qty: Number(o.quantity) || 1, price: Number(o.unit_price) || 0,
+        amount: Number(o.total_amount) || 0,
         date: (o.created_at || '').slice(0, 10), batch_id: o.batch_id || null, status,
         since: (o.shipped_at || o.created_at || '').slice(0, 10),
         settled_at: o.delivered_at ? o.delivered_at.slice(0, 10) : ((o.status === 'returned' && b && b.settled_at) ? String(b.settled_at).slice(0, 10) : null),
@@ -635,13 +712,16 @@ const cloudStore = {
     const dbStatus = o.status === 'delivered' ? 'delivered'
       : o.status === 'returned' ? 'returned'
       : (o.status === 'out' || o.status === 'pending') ? 'shipped' : 'new';
+    const qty = Math.max(1, Number(o.qty) || 1);
+    const unit = o.price != null && Number(o.price) ? Number(o.price) : (Number(o.amount) || 0) / qty;
     const row = { id: o.id, workspace_id: wsId, order_no: o.num, batch_id: o.batch_id || null,
+      settlement_id: o.settlement_id || null,
       customer_name: o.name || 'بدون اسم', customer_phone: o.phone || '', city: o.city || null,
-      quantity: 1, unit_price: Number(o.amount) || 0, status: dbStatus,
+      address: o.address || null, product_name: o.product || null,
+      quantity: qty, unit_price: Math.round(unit * 100) / 100, shipping_fee: 0, status: dbStatus,
       notes: o.note || null,
       shipped_at: o.batch_id ? (o.since || o.date) + 'T10:00:00Z' : null,
       delivered_at: dbStatus === 'delivered' ? (o.settled_at || TODAY) + 'T18:00:00Z' : null };
-    if (o.settlement_id) row.settlement_id = o.settlement_id;
     if (!o._loaded) row.created_at = (o.date || TODAY) + 'T10:00:00Z';
     return row;
   },
@@ -679,16 +759,35 @@ const cloudStore = {
     return row.id;
   },
 
-  async saveReturns(orders, batchId){
-    if (!orders.length) return;
+  async saveReturns(orders, batchId, reset){
     await this.ensure();
     const ws = this.workspace.id;
+    if (reset) await this.call('/rest/v1/returns?batch_id=eq.' + batchId, { method: 'DELETE', prefer: 'return=minimal' });
+    if (!orders.length) return;
     const existing = await this.call('/rest/v1/returns?workspace_id=eq.' + ws + '&select=order_id');
     const have = new Set((existing || []).map(r => r.order_id));
     const rows = orders.filter(o => !have.has(o.id)).map(o => ({ workspace_id: ws, order_id: o.id, batch_id: batchId,
       status: 'received', refund_amount: 0, returned_at: new Date().toISOString() }));
     if (!rows.length) return;
     await this.call('/rest/v1/returns', { method: 'POST', body: rows, prefer: 'return=minimal' });
+  },
+
+  /* مسح تسوية: بنشيل التسوية والمرتجعات، والأوردرات ترجع «مع الشركة» والدفعة تتفتح تاني */
+  async deleteSettlement(b){
+    await this.ensure();
+    if (b.settlement_id) {
+      await this.call('/rest/v1/settlements?id=eq.' + b.settlement_id, { method: 'DELETE', prefer: 'return=minimal' });
+    }
+    await this.call('/rest/v1/returns?batch_id=eq.' + b.id, { method: 'DELETE', prefer: 'return=minimal' });
+    await this.call('/rest/v1/orders?batch_id=eq.' + b.id, { method: 'PATCH', prefer: 'return=minimal',
+      body: { settlement_id: null, status: 'shipped', delivered_at: null } });
+    b.settlement_id = null;
+  },
+
+  async deleteOrders(ids){
+    if (!ids.length) return;
+    await this.ensure();
+    await this.call('/rest/v1/orders?id=in.(' + ids.join(',') + ')', { method: 'DELETE', prefer: 'return=minimal' });
   },
 
   async saveSettings(patch){
@@ -756,6 +855,8 @@ const Store = {
   saveSettlement(b,i){ return cloudStore.saveSettlement(b,i); },
   saveReturns(o,b){ return cloudStore.saveReturns(o,b); },
   saveSettings(s){ return this.impl.saveSettings(s); },
+  deleteOrders(ids){ return this.impl.deleteOrders(ids); },
+  deleteSettlement(b){ return this.backend === 'cloud' ? cloudStore.deleteSettlement(b) : Promise.resolve(); },
   settingsShared(){ return this.backend === 'cloud' ? cloudStore.settingsShared() : false; },
   resetAll(){ return this.impl.resetAll(); },
   testCloud(){ return cloudStore.testCloud(); },
@@ -832,14 +933,30 @@ const openBatches = () => DB.batches.filter(b => !b.settled_at).sort((a,b) => a.
 const closedBatches = () => DB.batches.filter(b => b.settled_at).sort((a,b) => a.date > b.date ? -1 : 1);
 const allBatchesSorted = () => [...DB.batches].sort((a,b) => a.date > b.date ? -1 : 1);
 
+function uniqueBatchLabel(base){
+  const used = new Set(DB.batches.map(b => String(b.label || '')));
+  if (!used.has(base)) return base;
+  let i = 2;
+  while (used.has(base + ' (' + i + ')')) i++;
+  return base + ' (' + i + ')';
+}
+
+function shipFee(){ const v = Number(DB.settings.fee_shipping); return isFinite(v) ? v : 100; }
+const isManual = o => /^M-\d+$/i.test(String(o.num || ''));
+const manualOrders = () => DB.orders.filter(isManual).sort((a,b) => (b.date||'') < (a.date||'') ? -1 : 1);
+function nextManualNo(){
+  let max = 0;
+  DB.orders.forEach(o => { const m = String(o.num || '').match(/^M-(\d+)$/i); if (m) max = Math.max(max, Number(m[1])); });
+  return 'M-' + (max + 1);
+}
+
 function cashOf(list){
   const d = list.filter(o => o.status === 'delivered');
   const r = list.filter(o => o.status === 'returned');
   const dv = d.reduce((s,o) => s + o.amount, 0);
+  const fees = (d.length + r.length) * shipFee();
   return { delivered: d.length, returned: r.length, deliveredValue: dv,
-    returnedValue: r.reduce((s,o) => s + o.amount, 0),
-    fees: d.length * DB.settings.fee_delivered + r.length * DB.settings.fee_return,
-    cash: dv - d.length * DB.settings.fee_delivered - r.length * DB.settings.fee_return };
+    returnedValue: r.reduce((s,o) => s + o.amount, 0), fees, cash: dv - fees };
 }
 
 function batchStats(b){
@@ -1255,7 +1372,7 @@ function viewImport(){
           '<div class="s">.xlsx أو .csv — بنقرا أول شيت، وبنضم الأصناف المتكررة في أوردر واحد</div>' +
         '</div>' +
         '<div class="row" style="margin-top:22px;justify-content:space-between">' +
-          '<div class="muted">الأعمدة المطلوبة: الاسم (رقم الأوردر) · Total · Created at. لو ناقص عمود بنقولك عليه بالاسم.</div>' +
+          '<div class="muted">الأعمدة المطلوبة: الاسم (رقم الأوردر) · Total · Created at. لو ناقص عمود بنقولك عليه بالاسم. ولو رفعت نفس الملف تاني، بنعدّي الأوردرات اللي موجودة وما بنكرّرهاش.</div>' +
           (DB.demo ? '<button class="btn quiet sm" data-act="wipe-demo">امسح البيانات التجريبية</button>' : '') +
         '</div>' +
       '</div>'
@@ -1269,13 +1386,14 @@ function viewImport(){
           '</div>' +
           (r.softMissing && r.softMissing.length ? '<div class="banner"><span><b>أعمدة ناقصة:</b> ' + esc(r.softMissing.join(' · ')) + ' — الأوردر هيتسجل من غيرها.</span></div>' : '') +
           '<div class="muted" style="margin-bottom:8px">الأعمدة اللي اتقريت: ' + Object.values(r.used).map(u => '<span class="badge">' + esc(u) + '</span>').join(' ') + '</div>' +
+          (r.duplicates && !r.count ? '<div class="banner"><span><b>الملف ده مستورد قبل كده.</b> كل الـ ' + nf(r.duplicates) + ' أوردر موجودين بالفعل — مفيش حاجة اتضافت ومفيش حاجة اتكررت.</span></div>' : '') +
           '<div class="tbl-wrap"><table><thead><tr><th>الأوردر</th><th>العميل</th><th class="hide-sm">الموبايل</th><th class="hide-sm">المدينة</th><th class="n">المبلغ</th><th class="hide-sm">التاريخ</th></tr></thead><tbody>' +
             r.sample.map(o => '<tr><td>' + esc(o.num) + '</td><td>' + esc(o.name) + '</td><td class="hide-sm">' + esc(o.phone) + '</td>' +
               '<td class="hide-sm">' + esc(o.city) + '</td><td class="n">' + nf(o.amount) + '</td><td class="hide-sm">' + dateLabel(o.date) + '</td></tr>').join('') +
           '</tbody></table></div>' +
           '<div class="row" style="margin-top:30px;gap:14px">' +
-            '<button class="btn" data-act="commit-import" data-mode="batch">أضف وسلّم كدفعة</button>' +
-            '<button class="btn quiet" data-act="commit-import" data-mode="list">أضف للقائمة بس</button>' +
+            '<button class="btn" data-act="commit-import" data-mode="batch"' + (r.count ? '' : ' disabled') + '>أضف وسلّم كدفعة</button>' +
+            '<button class="btn quiet" data-act="commit-import" data-mode="list"' + (r.count ? '' : ' disabled') + '>أضف للقائمة بس</button>' +
             '<button class="btn quiet" data-act="cancel-import">إلغاء</button>' +
           '</div>' +
           '<div class="muted" style="margin-top:14px">«أضف وسلّم كدفعة» بتعمل دفعة بتاريخ النهاردة وتخلي كل الأوردرات «قيد الانتظار» عند الشركة.</div>' +
@@ -1304,12 +1422,13 @@ function viewHandover(){
           '<div class="filters" style="margin:0">' +
             '<button class="chip" data-act="ho-all">اختار الكل (' + fresh.length + ')</button>' +
             '<button class="chip" data-act="ho-none">مسح الاختيار</button>' +
+            '<span class="muted" style="align-self:center">دوس على أي سطر عشان تختاره — واحد أو أي عدد.</span>' +
           '</div>' +
           '<div class="search"><span class="muted">بحث</span><input id="hoSearch" placeholder="رقم أوردر أو موبايل" value="' + esc(UI.search) + '"></div>' +
         '</div>' +
         (list.length ? '<div class="tbl-wrap"><table><thead><tr><th style="width:34px"></th><th>الأوردر</th><th>العميل</th>' +
           '<th class="hide-sm">المدينة</th><th class="n">المبلغ</th><th class="hide-sm">التاريخ</th></tr></thead><tbody>' +
-          list.map(o => '<tr class="' + (UI.ho.selected.has(o.id) ? 'sel' : '') + '"><td><label class="chk"><input type="checkbox" data-act="ho-pick" data-id="' + o.id + '"' +
+          list.map(o => '<tr data-rowpick="' + o.id + '" data-rowkind="fresh" class="' + (UI.ho.selected.has(o.id) ? 'sel' : '') + '"><td><label class="chk"><input type="checkbox" data-act="ho-pick" data-id="' + o.id + '"' +
             (UI.ho.selected.has(o.id) ? ' checked' : '') + '></label></td>' +
             '<td>' + esc(o.num) + '</td><td>' + esc(o.name) + '</td><td class="hide-sm">' + esc(o.city) + '</td>' +
             '<td class="n">' + nf(o.amount) + '</td><td class="hide-sm">' + dateLabel(o.date) + '</td></tr>').join('') +
@@ -1319,7 +1438,7 @@ function viewHandover(){
         (carry.length ? '<div class="section"><h2>لسه مع الشركة من دفعات قديمة <span>' + carry.length + ' أوردر · ' + money(carry.reduce((s,o)=>s+o.amount,0)) + '</span></h2>' +
           '<div class="muted" style="margin-bottom:14px">أوردرات اتفضلت «قيد الانتظار» في تسوية سابقة. لو رايحة مع الدفعة الجديدة، علّم عليها.</div>' +
           '<div class="tbl-wrap"><table><thead><tr><th style="width:34px"></th><th>الأوردر</th><th>العميل</th><th class="hide-sm">من دفعة</th><th class="n">العمر</th><th class="n">المبلغ</th></tr></thead><tbody>' +
-          carry.map(o => '<tr class="' + (UI.ho.carry.has(o.id) ? 'sel' : '') + '"><td><label class="chk"><input type="checkbox" data-act="ho-carry" data-id="' + o.id + '"' +
+          carry.map(o => '<tr data-rowpick="' + o.id + '" data-rowkind="carry" class="' + (UI.ho.carry.has(o.id) ? 'sel' : '') + '"><td><label class="chk"><input type="checkbox" data-act="ho-carry" data-id="' + o.id + '"' +
             (UI.ho.carry.has(o.id) ? ' checked' : '') + '></label></td><td>' + esc(o.num) + '</td><td>' + esc(o.name) + '</td>' +
             '<td class="hide-sm muted">' + (o.since ? dateLabel(o.since) : '—') + '</td><td class="n">' + ageWord(ageOf(o)) + '</td><td class="n">' + nf(o.amount) + '</td></tr>').join('') +
           '</tbody></table></div></div>' : '') +
@@ -1365,12 +1484,13 @@ function viewSettle(){
               '<td style="text-align:left"><button class="btn sm quiet" data-act="open-settle" data-id="' + x.id + '">افتح التسوية</button></td></tr>'; }).join('') +
           '</tbody></table></div>' : '<div class="empty">مفيش دفعات مستنية. سلّم دفعة الأول.</div>') +
       '</div>' +
-      (closed.length ? '<div class="section"><h2>اتسوت <span>' + closed.length + ' دفعة</span></h2><div class="tbl-wrap"><table><thead><tr>' +
-        '<th>الدفعة</th><th class="n">أوردرات</th><th class="n">اتسلّم</th><th class="n hide-sm">مرتجع</th><th class="n">الكاش</th><th class="hide-sm">سواها</th><th class="hide-sm">التاريخ</th></tr></thead><tbody>' +
+      (closed.length ? '<div class="section"><h2>اتسوت <span>' + closed.length + ' دفعة · اضغط على أي دفعة عشان تعدّل تسويتها</span></h2><div class="tbl-wrap"><table><thead><tr>' +
+        '<th>الدفعة</th><th class="n">أوردرات</th><th class="n">اتسلّم</th><th class="n hide-sm">مرتجع</th><th class="n">الكاش</th><th class="hide-sm">سواها</th><th class="hide-sm">التاريخ</th><th></th></tr></thead><tbody>' +
         closed.map(x => { const s = batchStats(x);
-          return '<tr><td>' + esc(x.label || dateLabel(x.date)) + '</td><td class="n">' + nf(s.count) + '</td><td class="n">' + nf(s.delivered) + '</td>' +
+          return '<tr class="click" data-act="open-settle" data-id="' + x.id + '"><td>' + esc(x.label || dateLabel(x.date)) + '</td><td class="n">' + nf(s.count) + '</td><td class="n">' + nf(s.delivered) + '</td>' +
             '<td class="n hide-sm">' + nf(s.returned) + '</td><td class="n">' + nf(s.cash) + '</td>' +
-            '<td class="hide-sm muted">' + esc(x.settled_by || '—') + '</td><td class="hide-sm">' + dateFull(x.date) + '</td></tr>'; }).join('') +
+            '<td class="hide-sm muted">' + esc(x.settled_by || '—') + '</td><td class="hide-sm">' + dateFull(x.date) + '</td>' +
+            '<td class="acts"><button class="btn quiet sm" data-act="open-settle" data-id="' + x.id + '">عدّل</button></td></tr>'; }).join('') +
         '</tbody></table></div></div>' : '') +
     '</div>';
   }
@@ -1385,14 +1505,19 @@ function viewSettle(){
   return '<div class="wrap">' +
     head(dateFull(b.date), 'تسوية دفعة', (b.label ? esc(b.label) + ' · ' : '') + 'سلّمها ' + esc(b.handed_by) + ' · ' + nf(list.length) + ' أوردر',
       '<button class="btn quiet" data-act="close-batch">رجوع للدفعات</button>') +
-    '<div class="toolbar" style="margin-bottom:14px">' +
-      '<div class="filters" style="margin:0">' +
-        '<button class="chip" data-act="bulk" data-s="delivered">الكل اتسلّم</button>' +
-        '<button class="chip" data-act="bulk" data-s="returned">الكل مرتجع</button>' +
-        '<button class="chip" data-act="bulk" data-s="still">الكل لسه</button>' +
+    (b.settled_at ? '<div class="banner" style="border-color:rgba(100,31,50,.35)"><span><b>بتعدّل تسوية محفوظة.</b> ' +
+      'الحالة اللي تحت هي المحفوظة دلوقتي — غيّر اللي عايزه واحفظ، والتسوية هتتحدّث على طول للشريك. ' +
+      'ولو عايز تلغيها خالص، اقفلها وامسحها من «المطابقة».</span></div>' : '') +
+    '<div class="card slim" style="margin-bottom:18px">' +
+      '<div><b style="font-size:13px">علّم الكل بضغطة، بعدين غيّر الاستثناءات بس</b>' +
+        '<div class="muted">مش محتاج تدوس على كل أوردر لوحده.</div></div>' +
+      '<div class="row" style="gap:10px">' +
+        '<button class="btn sm" data-act="bulk" data-s="delivered">الكل اتسلّم</button>' +
+        '<button class="btn quiet sm" data-act="bulk" data-s="returned">الكل مرتجع</button>' +
+        '<button class="btn quiet sm" data-act="bulk" data-s="still">الكل لسه</button>' +
       '</div>' +
-      '<div class="muted">اضغط على الحالة في أي سطر وحدها.</div>' +
     '</div>' +
+    '<div class="muted" style="margin-bottom:10px">أو اضغط على الحالة في أي سطر وحدها.</div>' +
     '<div class="tbl-wrap"><table><thead><tr><th>الأوردر</th><th>العميل</th><th class="hide-sm">المدينة</th>' +
       '<th class="n">المبلغ</th><th style="width:1%">الحالة</th></tr></thead><tbody>' +
       list.map(o => { const m = markOf(o);
@@ -1405,7 +1530,7 @@ function viewSettle(){
     '</tbody></table></div>' +
 
     '<div id="settleSum">' + settleCards(counts, val, cash) + '</div>' +
-    settleBar(counts, cash) +
+    settleBar(counts, cash, !!b.settled_at) +
     '<div class="muted" style="margin-top:14px;max-width:620px">' + (counts.still ? nf(counts.still) + ' أوردر هيفضل «قيد الانتظار» وبيرجع لقائمة التسليم الجاية.' : 'كل الأوردرات اتقفلت في الدفعة دي.') + '</div>' +
   '</div>';
 }
@@ -1416,7 +1541,7 @@ function settleCards(counts, val, cash){
         '<div class="row" style="justify-content:space-between;margin-top:8px"><span class="muted">مرتجع</span><b class="num">' + nf(counts.returned) + ' · ' + money(val.returned) + '</b></div>' +
         '<div class="row" style="justify-content:space-between;margin-top:8px"><span class="muted">لسه مع الشركة</span><b class="num">' + nf(counts.still) + ' · ' + money(val.still) + '</b></div>' +
         '<div style="border-top:1px solid var(--hair);margin:16px 0 12px"></div>' +
-        '<div class="row" style="justify-content:space-between"><span class="muted">الشحن (' + DB.settings.fee_delivered + ' للمسلّم · ' + DB.settings.fee_return + ' للمرتجع)</span><b class="num">' + money(counts.delivered * DB.settings.fee_delivered + counts.returned * DB.settings.fee_return) + '</b></div>' +
+        '<div class="row" style="justify-content:space-between"><span class="muted">الشحن (' + nf(counts.delivered + counts.returned) + ' أوردر × ' + nf(shipFee()) + ')</span><b class="num">' + money((counts.delivered + counts.returned) * shipFee()) + '</b></div>' +
         '<div class="row" style="justify-content:space-between;margin-top:10px"><span>الكاش الصافي</span><b class="num serif" style="font-size:24px;color:var(--burgundy)">' + money(cash) + '</b></div>' +
       '</div>' +
       '<div class="card"><h3>أرقام الشركة <span>اختياري</span></h3>' +
@@ -1428,7 +1553,7 @@ function settleCards(counts, val, cash){
     '</div>';
 }
 
-function settleBar(counts, cash){
+function settleBar(counts, cash, editing){
   return '<div class="settle-bar" id="settleBar">' +
     '<div class="figs">' +
       '<span>اتسلّم <b>' + nf(counts.delivered) + '</b></span>' +
@@ -1438,7 +1563,7 @@ function settleBar(counts, cash){
     '</div>' +
     '<div class="row" style="gap:12px">' +
       '<button class="btn quiet" data-act="close-batch">إلغاء</button>' +
-      '<button class="btn" data-act="settle-commit">احفظ التسوية</button>' +
+      '<button class="btn" data-act="settle-commit">' + (editing ? 'احفظ التعديلات' : 'احفظ التسوية') + '</button>' +
     '</div>' +
   '</div>';
 }
@@ -1469,7 +1594,8 @@ function viewPending(){
 
   return '<div class="wrap">' + demoBanner() +
     head('Pending', 'قيد الانتظار', 'أوردرات لسه مع الشركة، بتترحّل على التسوية الجاية. الأقدم بيتقفل الأول.',
-      '<button class="btn quiet" data-act="export-pending">نزّل قائمة الشركة</button>') +
+      '<button class="btn quiet" data-act="export-pending-x">نزّل Excel</button>' +
+      '<button class="btn quiet" data-act="export-pending">نزّل CSV</button>') +
     '<div class="kpis">' +
       kpi('إجمالي القيد', '<span class="num" data-count="' + p.length + '">' + nf(p.length) + '</span>', 'من ' + new Set(p.map(o => o.batch_id || o.since)).size + ' دفعة') +
       kpi('أقدم أوردر', oldest ? ageWord(ageOf(oldest)) : '—', oldest ? 'دفعة ' + dateLabel(oldest.since || oldest.date) : '') +
@@ -1486,11 +1612,13 @@ function viewPending(){
         '<div class="search"><span class="muted">بحث</span><input id="pSearch" placeholder="رقم الأوردر أو الموبايل" value="' + esc(UI.search) + '"></div>' +
       '</div>' +
       (list.length ? '<div class="tbl-wrap"><table><thead><tr><th>الأوردر</th><th>العميل</th><th class="hide-sm">الموبايل</th>' +
-        '<th class="hide-sm">المدينة</th><th class="n">المبلغ</th><th class="hide-sm">من دفعة</th><th class="n">العمر</th></tr></thead><tbody>' +
+        '<th class="hide-sm">المدينة</th><th class="n">المبلغ</th><th class="hide-sm">من دفعة</th><th class="n">العمر</th><th></th></tr></thead><tbody>' +
         list.slice(0, 300).map(o => '<tr><td>' + esc(o.num) + '</td><td>' + esc(o.name) + '</td><td class="hide-sm">' + esc(o.phone) + '</td>' +
           '<td class="hide-sm">' + esc(o.city) + '</td><td class="n">' + nf(o.amount) + '</td>' +
           '<td class="hide-sm muted">' + (o.since ? dateLabel(o.since) : '—') + '</td>' +
-          '<td class="n">' + (ageOf(o) > 14 ? '<span class="dot late"></span>' : '') + ageWord(ageOf(o)) + '</td></tr>').join('') +
+          '<td class="n">' + (ageOf(o) > 14 ? '<span class="dot late"></span>' : '') + ageWord(ageOf(o)) + '</td>' +
+          '<td class="acts"><button class="rowbtn" data-act="order-del" data-id="' + o.id + '" title="امسح الأوردر" aria-label="امسح الأوردر">' +
+            '<svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M3 4.5h10M6.2 4.5V3h3.6v1.5M4.2 4.5l.6 8.2h6.4l.6-8.2M6.6 6.6v4M9.4 6.6v4" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg></button></td></tr>').join('') +
         '</tbody></table></div>' + (list.length > 300 ? '<div class="muted" style="margin-top:12px">بيتعرض أول 300 سطر — استخدم البحث أو نزّل الملف.</div>' : '')
         : '<div class="empty">مفيش أوردرات في الفلتر ده.</div>') +
     '</div>' +
@@ -1544,6 +1672,12 @@ function reconDetail(b){
         '<div class="muted">' + (b.settled_at ? 'اترحّل للدفعة اللي بعدها' : 'لسه مفتوح') + '</div></div>' +
     '</div>' +
     '<div class="muted" style="margin-top:24px">سلّمها ' + esc(b.handed_by) + (b.settled_by ? ' · سواها ' + esc(b.settled_by) + ' في ' + dateFull((b.settled_at||'').slice(0,10)) : '') + '</div>' +
+    '<div class="row" style="margin-top:22px;gap:12px">' +
+      (b.settled_at
+        ? '<button class="btn quiet sm" data-act="open-settle" data-id="' + b.id + '">عدّل التسوية</button>' +
+          '<button class="btn danger sm" data-act="settle-del" data-id="' + b.id + '">امسح التسوية</button>'
+        : '<button class="btn sm" data-act="open-settle" data-id="' + b.id + '">افتح التسوية</button>') +
+    '</div>' +
   '</div>';
 }
 
@@ -1557,7 +1691,8 @@ function viewMonth(){
 
   return '<div class="wrap">' + demoBanner() +
     head('Month', 'الشهر', 'المبيعات اللي اتسلّمت، الشحن، المرتجعات، والكاش اللي دخل فعليًا في ' + monthName(key) + '.',
-      '<button class="btn quiet" data-act="export-month">نزّل الشهر</button>') +
+      '<button class="btn quiet" data-act="export-month-x">نزّل Excel</button>' +
+      '<button class="btn quiet" data-act="export-month">نزّل CSV</button>') +
 
     '<div class="filters">' +
       series.slice(-8).map(x => '<button class="chip" data-act="month" data-m="' + x.key + '" aria-pressed="' + (x.key === key) + '">' + monthName(x.key) + '</button>').join('') +
@@ -1567,7 +1702,7 @@ function viewMonth(){
 
     '<div class="wf">' +
       '<div class="c"><div class="l">قيمة المسلّم</div><div class="v num">' + nf(m.deliveredValue || 0) + '</div><div class="s">' + nf(m.delivered || 0) + ' أوردر</div></div>' +
-      '<div class="c"><div class="l">الشحن المخصوم</div><div class="v num">' + nf(m.fees || 0) + '</div><div class="s">' + DB.settings.fee_delivered + ' للمسلّم · ' + DB.settings.fee_return + ' للمرتجع</div></div>' +
+      '<div class="c"><div class="l">الشحن المخصوم</div><div class="v num">' + nf(m.fees || 0) + '</div><div class="s">' + nf(shipFee()) + ' لكل أوردر مسلّم أو مرتجع</div></div>' +
       '<div class="c"><div class="l">مرتجع</div><div class="v num">' + nf(m.returned || 0) + '</div><div class="s">مش بيتحسب مبيعات</div></div>' +
       '<div class="c total"><div class="l">صافي الكاش</div><div class="v num">' + nf(m.cash || 0) + '</div><div class="s">المسلّم − الشحن</div></div>' +
     '</div>' +
@@ -1610,11 +1745,10 @@ function feesCard(){
   const shared = Store.settingsShared();
   return '<div class="card"><h3>الشحن والحساب <span>' + (shared ? 'محفوظة على قاعدة البيانات' : 'محفوظة على الجهاز ده') + '</span></h3>' +
     '<label class="field"><span>اسم الشركة</span><input class="inp" id="setCompany" value="' + esc(DB.settings.company_name || '') + '"' + (owner ? '' : ' disabled') + '></label>' +
-    '<label class="field"><span>رسم الأوردر المسلّم (ج.م)</span><input class="inp" id="setFeeD" type="number" dir="ltr" inputmode="numeric" value="' + DB.settings.fee_delivered + '"' + (owner ? '' : ' disabled') + '></label>' +
-    '<label class="field"><span>رسم الأوردر المرتجع (ج.م)</span><input class="inp" id="setFeeR" type="number" dir="ltr" inputmode="numeric" value="' + DB.settings.fee_return + '"' + (owner ? '' : ' disabled') + '></label>' +
-    '<div class="muted">الأرقام دي بتتخصم من قيمة المسلّم في حساب الكاش، وبتظهر للشريك على طول.</div>' +
+    '<label class="field"><span>رسم الشحن لكل أوردر (ج.م)</span><input class="inp" id="setFee" type="number" dir="ltr" inputmode="numeric" value="' + shipFee() + '"' + (owner ? '' : ' disabled') + '></label>' +
+    '<div class="muted">رسم واحد بيتخصم على كل أوردر، سواء اتسلّم أو رجع. مثال: ' + nf(shipFee()) + ' × 100 أوردر = ' + money(shipFee() * 100) + ' شحن.</div>' +
     (!owner ? '<div class="muted" style="margin-top:8px">المالك بس اللي بيغيّر الرسوم.</div>' : '') +
-    (!shared && cloud ? '<div class="banner" style="margin-top:14px"><span>عمود <span dir="ltr">workspaces.settings</span> لسه مش موجود في قاعدة البيانات، فالرسوم محفوظة على الجهاز ده بس. نفّذ سطر الـ alter في Supabase وترجع تتزامن لوحدها.</span></div>' : '') +
+    (!shared && cloud ? '<div class="banner" style="margin-top:14px"><span>عمود <span dir="ltr">workspaces.settings</span> لسه مش موجود في قاعدة البيانات، فالرسوم محفوظة على الجهاز ده بس.</span></div>' : '') +
     '</div>';
 }
 
@@ -1668,6 +1802,66 @@ function viewSettings(){
   '</div>';
 }
 
+/* ------------------------------- أوردر يدوي ------------------------------ */
+const statusWord = o => o.status === 'delivered' ? 'اتسلّم' : o.status === 'returned' ? 'مرتجع'
+  : o.status === 'pending' ? 'قيد الانتظار' : o.status === 'out' ? 'مع الشركة' : 'لسه ما اتسلّمش';
+const fld = (id, label, val, opts) => {
+  const o = opts || {};
+  return '<label class="field' + (o.full ? ' full' : '') + '"><span>' + label + '</span>' +
+    '<input class="inp" id="' + id + '"' + (o.num ? ' type="number" dir="ltr" inputmode="numeric"' : (o.ltr ? ' dir="ltr"' : '')) +
+    ' value="' + esc(val == null ? '' : val) + '" placeholder="' + esc(o.ph || '') + '"></label>';
+};
+const blankManual = () => ({ name: '', phone: '', city: '', address: '', product: '', qty: '1', price: '', note: '', editing: null });
+const MAN_MAP = { mName: 'name', mPhone: 'phone', mCity: 'city', mAddress: 'address', mProduct: 'product', mQty: 'qty', mPrice: 'price', mNote: 'note' };
+
+function viewManual(){
+  const m = UI.man;
+  const all = manualOrders();
+  const list = all.slice(0, 40);
+  const total = (Number(m.qty) || 0) * (Number(m.price) || 0);
+  return '<div class="wrap">' + demoBanner() +
+    head('Manual', 'أوردر يدوي', 'أوردر جالك على التليفون أو الواتس، مش من شوبيفاي. بيدخل مع الأوردرات الجديدة وبيتسلّم في أي دفعة زي الباقي.',
+      '<button class="btn quiet" data-act="go" data-route="handover">تسليم دفعة</button>') +
+    '<div class="grid2">' +
+      '<div class="card">' +
+        '<h3>' + (m.editing ? 'تعديل أوردر ' + esc((DB.orders.find(o => o.id === m.editing) || {}).num || '') : 'بيانات الأوردر') +
+          '<span>' + (m.editing ? 'التعديل بيمسح القديم' : 'الاسم والموبايل والسعر مطلوبين') + '</span></h3>' +
+        '<div class="fgrid">' +
+          fld('mName', 'اسم العميل', m.name, { ph: 'مثال: منى حسن' }) +
+          fld('mPhone', 'الموبايل', m.phone, { ph: '01xxxxxxxxx', ltr: true }) +
+          fld('mCity', 'المدينة / المحافظة', m.city, { ph: 'الجيزة' }) +
+          fld('mAddress', 'العنوان', m.address, { ph: 'الشارع والعمارة' }) +
+          fld('mProduct', 'المنتج', m.product, { full: true, ph: 'عطر Giulia 50ml' }) +
+          fld('mQty', 'الكمية', m.qty, { num: true }) +
+          fld('mPrice', 'سعر الوحدة', m.price, { num: true, ph: '0' }) +
+          fld('mNote', 'ملاحظات', m.note, { full: true, ph: 'أي حاجة تفتكرها' }) +
+        '</div>' +
+        '<div class="total-line"><span class="muted">إجمالي الأوردر</span><b id="mTotal">' + money(total) + '</b></div>' +
+        '<div class="row" style="margin-top:24px;gap:12px">' +
+          '<button class="btn" data-act="manual-save">' + (m.editing ? 'احفظ التعديل' : 'ضيف الأوردر') + '</button>' +
+          (m.editing ? '<button class="btn quiet" data-act="manual-cancel">إلغاء</button>' : '') +
+        '</div>' +
+        '<div class="muted" style="margin-top:14px">بياخد رقم <span dir="ltr" class="badge">M-n</span> عشان تفرقه عن أوردرات شوبيفاي.</div>' +
+      '</div>' +
+
+      '<div class="card"><h3>الأوردرات اليدوية <span>' + all.length + '</span></h3>' +
+        (list.length ? '<div class="tbl-wrap"><table><thead><tr><th>الأوردر</th><th>العميل</th><th class="hide-sm">الموبايل</th>' +
+          '<th class="n">المبلغ</th><th>الحالة</th><th></th></tr></thead><tbody>' +
+          list.map(o => '<tr><td class="nw">' + esc(o.num) + '</td><td>' + esc(o.name) + '</td><td class="hide-sm">' + esc(o.phone) + '</td>' +
+            '<td class="n">' + nf(o.amount) + '</td><td class="muted">' + statusWord(o) + '</td>' +
+            '<td class="acts">' +
+              '<button class="rowbtn edit" data-act="manual-edit" data-id="' + o.id + '" title="عدّل" aria-label="عدّل">' +
+                '<svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M11.2 2.6l2.2 2.2M3 13l.5-2.8 6.4-6.4 2.3 2.3-6.4 6.4L3 13z" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
+              '<button class="rowbtn" data-act="order-del" data-id="' + o.id + '" title="امسح" aria-label="امسح">' +
+                '<svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M3 4.5h10M6.2 4.5V3h3.6v1.5M4.2 4.5l.6 8.2h6.4l.6-8.2M6.6 6.6v4M9.4 6.6v4" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg></button>' +
+            '</td></tr>').join('') +
+          '</tbody></table></div>' + (all.length > 40 ? '<div class="muted" style="margin-top:12px">بيتعرض آخر 40 أوردر.</div>' : '')
+          : '<div class="empty">لسه مفيش أوردرات يدوية.</div>') +
+      '</div>' +
+    '</div>' +
+  '</div>';
+}
+
 /* =========================================================================
    9. الحالة والرسم
    ========================================================================= */
@@ -1676,11 +1870,12 @@ const UI = {
   batchId: null, marks: {}, companyD: '', companyR: '',
   ho: { selected: new Set(), carry: new Set(), date: TODAY, label: '', note: '' },
   imp: { result: null, error: null, fileName: null },
+  man: { name: '', phone: '', city: '', address: '', product: '', qty: '1', price: '', note: '', editing: null },
   month: null, reconId: null, cloudMsg: '', settingsMsg: ''
 };
 
 const VIEWS = { home: viewHome, import: viewImport, handover: viewHandover, settle: viewSettle,
-  pending: viewPending, recon: viewRecon, month: viewMonth, settings: viewSettings };
+  pending: viewPending, recon: viewRecon, month: viewMonth, settings: viewSettings, manual: viewManual };
 
 function render(){
   if (!USER) return showLogin();
@@ -1717,12 +1912,14 @@ function paintCharts(){
 
 function afterRender(){ paintCharts(); if (UI.route === 'import') attachDrop(); countUp(); }
 
-let toastTimer = null;
-function toast(msg){
+let toastTimer = null, toastUndo = null;
+function toast(msg, undoFn){
   const el = document.getElementById('toast');
-  el.textContent = msg; el.classList.add('on');
+  el.innerHTML = '<span>' + esc(msg) + '</span>' + (undoFn ? '<button class="tact" data-act="undo">تراجع</button>' : '');
+  el.classList.add('on');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove('on'), 3200);
+  toastUndo = undoFn || null;
+  toastTimer = setTimeout(() => { el.classList.remove('on'); toastUndo = null; }, undoFn ? 9000 : 3200);
 }
 
 /* =========================================================================
@@ -1730,8 +1927,36 @@ function toast(msg){
    ========================================================================= */
 function $(id){ return document.getElementById(id); }
 function val(id){ const el = $(id); return el ? el.value.trim() : ''; }
-function initMarks(){ UI.marks = {}; }
+function initMarks(b){
+  UI.marks = {};
+  if (!b) return;
+  ordersOfBatch(b.id).forEach(o => { UI.marks[o.id] = o.status === 'delivered' ? 'delivered' : o.status === 'returned' ? 'returned' : 'still'; });
+}
 
+async function handleFile(file){
+  if (!file) return;
+  UI.imp = { result: null, error: null, fileName: file.name };
+  render();
+  try {
+    const rows = await readSheet(file);
+    const built = buildOrders(rows);
+    const known = new Set(DB.orders.map(o => o.num));
+    const fresh = built.orders.filter(o => !known.has(o.num));
+    UI.imp.result = {
+      fileName: file.name, orders: fresh, count: fresh.length,
+      duplicates: built.orders.length - fresh.length,
+      noAmount: fresh.filter(o => !o.amount).length,
+      value: fresh.reduce((s,o) => s + o.amount, 0),
+      sample: fresh.slice(0, 6), softMissing: built.softMissing, used: built.used, skipped: built.skipped
+    };
+  } catch (e) {
+    UI.imp.error = e && e.message ? e.message : String(e);
+  }
+  render();
+}
+/* =========================================================================
+   11. الإجراءات اللي بتغيّر البيانات
+   ========================================================================= */
 async function handleFile(file){
   if (!file) return;
   UI.imp = { result: null, error: null, fileName: file.name };
@@ -1757,40 +1982,60 @@ async function handleFile(file){
 async function commitImport(mode){
   const r = UI.imp.result;
   if (!r || !r.orders.length) return;
+  /* تكرار أخير قبل الحفظ: أي رقم أوردر موجود في مساحة العمل بيتخطّى */
+  const known = new Set(DB.orders.map(o => o.num));
+  const rows = r.orders.filter(o => !known.has(o.num));
+  const skipped = r.orders.length - rows.length;
+  if (!rows.length) { toast('كل الأوردرات دي موجودة بالفعل — مفيش حاجة اتضافت'); return; }
+
   if (DB.demo) { await Store.resetAll(); DB.orders = []; DB.batches = []; DB.months = []; DB.demo = false; }
   let batch = null;
   if (mode === 'batch') {
-    batch = { id: uid(), label: 'دفعة ' + dateLabel(TODAY), date: TODAY, handed_by: USER.name,
+    batch = { id: uid(), label: uniqueBatchLabel('دفعة ' + dateLabel(TODAY)), date: TODAY, handed_by: USER.name,
       created_at: new Date().toISOString(), settled_at: null, settled_by: null,
       company_delivered: null, company_returned: null, pending_at_settle: null, note: null };
-    await Store.saveBatch(batch);
   }
-  const orders = r.orders.map(o => ({ id: uid(), num: o.num, name: o.name, phone: o.phone, city: o.city,
-    amount: o.amount, date: o.date, batch_id: batch ? batch.id : null, status: batch ? 'out' : 'new',
-    since: batch ? TODAY : null, settled_at: null, settled_by: null, note: null }));
-  await Store.saveOrders(orders);
+  const orders = rows.map(o => ({ id: uid(), num: o.num, name: o.name, phone: o.phone, city: o.city,
+    amount: o.amount, qty: 1, price: o.amount, date: o.date, batch_id: batch ? batch.id : null,
+    status: batch ? 'out' : 'new', since: batch ? TODAY : null,
+    settled_at: null, settled_by: null, note: null }));
+  try {
+    if (batch) await Store.saveBatch(batch);
+    await Store.saveOrders(orders);
+  } catch (e) {
+    const msg = String(e && e.message || '');
+    if (/duplicate|23505|unique/i.test(msg)) {
+      toast('فيه أوردرات موجودة بالفعل — بنحدّث القائمة ونجرب تاني');
+      try { await boot(); } catch (e2) {}
+      render(); return;
+    }
+    toast('مش قادر أحفظ: ' + msg); return;
+  }
   DB.orders.push(...orders);
   if (batch) DB.batches.push(batch);
   UI.imp = { result: null, error: null, fileName: null };
-  if (batch) { UI.batchId = batch.id; initMarks(); UI.route = 'settle'; toast('اتضافت دفعة فيها ' + orders.length + ' أوردر'); }
-  else { UI.route = 'handover'; toast('اتضاف ' + orders.length + ' أوردر للقائمة'); }
+  const extra = skipped ? ' · ' + skipped + ' مكرر اتخطّى' : '';
+  if (batch) { UI.batchId = batch.id; initMarks(batch); UI.route = 'settle'; toast('اتضافت دفعة فيها ' + orders.length + ' أوردر' + extra); }
+  else { UI.route = 'handover'; toast('اتضاف ' + orders.length + ' أوردر للقائمة' + extra); }
   render();
 }
 
 async function commitHandover(){
   const ids = [...UI.ho.selected], carryIds = [...UI.ho.carry];
   if (!ids.length && !carryIds.length) return;
-  const batch = { id: uid(), label: UI.ho.label || ('دفعة ' + dateLabel(UI.ho.date)), date: UI.ho.date,
+  const batch = { id: uid(), label: uniqueBatchLabel(UI.ho.label || ('دفعة ' + dateLabel(UI.ho.date))), date: UI.ho.date,
     handed_by: USER.name, created_at: new Date().toISOString(), settled_at: null, settled_by: null,
     company_delivered: null, company_returned: null, pending_at_settle: null, note: UI.ho.note || null };
   const upd = DB.orders.filter(o => ids.includes(o.id) || carryIds.includes(o.id))
     .map(o => ({ id: o.id, batch_id: batch.id, status: 'out', since: UI.ho.date }));
-  await Store.saveBatch(batch);
-  await Store.saveOrders(upd);
+  try {
+    await Store.saveBatch(batch);
+    await Store.saveOrders(upd);
+  } catch (e) { toast('مش قادر أسجّل الدفعة: ' + (e.message || e)); return; }
   upd.forEach(u => { const o = DB.orders.find(x => x.id === u.id); if (o) Object.assign(o, u); });
   DB.batches.push(batch);
   UI.ho = { selected: new Set(), carry: new Set(), date: TODAY, label: '', note: '' };
-  UI.batchId = batch.id; initMarks(); UI.route = 'settle';
+  UI.batchId = batch.id; initMarks(batch); UI.route = 'settle';
   toast('اتسلّمت الدفعة · ' + upd.length + ' أوردر');
   render();
 }
@@ -1798,53 +2043,147 @@ async function commitHandover(){
 async function commitSettle(){
   const b = batchOf(UI.batchId);
   if (!b) return;
+  const editing = !!b.settlement_id;
   const list = ordersOfBatch(b.id);
   const upd = []; let pend = 0;
   list.forEach(o => {
     const m = markOf(o);
-    if (m === 'still') { pend++; upd.push({ id: o.id, status: 'pending', since: o.since || b.date, settled_at: null, settled_by: null }); }
+    if (m === 'still') { pend++; upd.push({ id: o.id, status: 'pending', since: o.since || b.date, settled_at: null, settled_by: null, settlement_id: null }); }
     else upd.push({ id: o.id, status: m, settled_at: TODAY, settled_by: USER.name });
   });
+  const deliveredList = list.filter(o => markOf(o) === 'delivered');
+  const returnedList = list.filter(o => markOf(o) === 'returned');
+  const cash = deliveredList.reduce((s,o) => s + o.amount, 0) - (deliveredList.length + returnedList.length) * shipFee();
+
   b.settled_at = new Date().toISOString();
   b.settled_by = USER.name;
   b.pending_at_settle = pend;
   b.company_delivered = UI.companyD === '' ? null : Number(UI.companyD);
   b.company_returned = UI.companyR === '' ? null : Number(UI.companyR);
 
-  if (Store.backend === 'cloud') {
-    const deliveredList = list.filter(o => markOf(o) === 'delivered');
-    const returnedList = list.filter(o => markOf(o) === 'returned');
-    const cash = deliveredList.reduce((s,o) => s + o.amount, 0)
-      - deliveredList.length * DB.settings.fee_delivered - returnedList.length * DB.settings.fee_return;
-    const sid = await Store.saveSettlement(b, { expected: cash, received: cash,
-      company_delivered: b.company_delivered, company_returned: b.company_returned, pending_at_settle: pend });
-    upd.forEach(u => { if (u.status !== 'pending') u.settlement_id = sid; });
-    await Store.saveOrders(upd);
-    await Store.saveBatch(b);
-    await Store.saveReturns(returnedList, b.id);
-  } else {
-    await Store.saveOrders(upd);
-    await Store.saveBatch(b);
-  }
+  try {
+    if (Store.backend === 'cloud') {
+      const sid = await Store.saveSettlement(b, { expected: cash, received: cash,
+        company_delivered: b.company_delivered, company_returned: b.company_returned, pending_at_settle: pend });
+      upd.forEach(u => { if (u.status !== 'pending') u.settlement_id = sid; });
+      await Store.saveOrders(upd);
+      await Store.saveBatch(b);
+      await Store.saveReturns(returnedList, b.id, editing);
+    } else {
+      await Store.saveOrders(upd);
+      await Store.saveBatch(b);
+    }
+  } catch (e) { toast('مش قادر أحفظ التسوية: ' + (e.message || e)); return; }
 
   upd.forEach(u => { const o = DB.orders.find(x => x.id === u.id); if (o) Object.assign(o, u); });
   UI.batchId = null; UI.marks = {}; UI.companyD = ''; UI.companyR = '';
   UI.reconId = b.id; UI.route = 'recon';
-  toast('اتسوّت الدفعة · ' + (list.length - pend) + ' اتقفلوا' + (pend ? ' و ' + pend + ' قيد الانتظار' : ''));
+  toast((editing ? 'اتعدّلت التسوية · ' : 'اتسوّت الدفعة · ') + (list.length - pend) + ' اتقفلوا' + (pend ? ' و ' + pend + ' قيد الانتظار' : ''));
   render();
 }
 
+/* ------------------------------ أوردر يدوي ------------------------------ */
+async function saveManual(){
+  const m = UI.man;
+  const name = String(m.name || '').trim(), phone = String(m.phone || '').trim();
+  const price = Number(m.price) || 0, qty = Math.max(1, Number(m.qty) || 1);
+  if (!name) { toast('اكتب اسم العميل'); return; }
+  if (!phone) { toast('اكتب رقم الموبايل'); return; }
+  if (!price) { toast('اكتب سعر الأوردر'); return; }
+  const patch = { name, phone, city: String(m.city || '').trim(), address: String(m.address || '').trim(),
+    product: String(m.product || '').trim(), qty, price, amount: qty * price, note: String(m.note || '').trim() || null };
+
+  if (m.editing) {
+    const cur = DB.orders.find(o => o.id === m.editing);
+    if (!cur) { UI.man = blankManual(); render(); return; }
+    const upd = Object.assign({}, cur, patch);
+    try { await Store.saveOrders([upd]); } catch (e) { toast('مش قادر أحفظ: ' + (e.message || e)); return; }
+    Object.assign(cur, patch);
+    UI.man = blankManual(); toast('اتحفظ تعديل ' + cur.num); render(); return;
+  }
+  const o = Object.assign({ id: uid(), num: nextManualNo(), date: TODAY, batch_id: null, status: 'new',
+    since: null, settled_at: null, settled_by: null }, patch);
+  try { await Store.saveOrders([o]); } catch (e) { toast('مش قادر أحفظ: ' + (e.message || e)); return; }
+  DB.orders.push(o);
+  UI.man = blankManual();
+  toast('اتضاف ' + o.num + ' · هتلاقيه في «تسليم دفعة»');
+  render();
+}
+
+function editManual(id){
+  const o = DB.orders.find(x => x.id === id);
+  if (!o) return;
+  UI.man = { name: o.name || '', phone: o.phone || '', city: o.city || '', address: o.address || '',
+    product: o.product || '', qty: String(o.qty || 1), price: String(o.price || o.amount || ''),
+    note: o.note || '', editing: o.id };
+  render();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* -------------------------------- مسح + تراجع ------------------------------- */
+async function deleteOrder(id){
+  const o = DB.orders.find(x => x.id === id);
+  if (!o) return;
+  try { await Store.deleteOrders([id]); } catch (e) { toast('مش قادر أمسح: ' + (e.message || e)); return; }
+  DB.orders = DB.orders.filter(x => x.id !== id);
+  if (UI.man.editing === id) UI.man = blankManual();
+  render();
+  toast('اتمسح الأوردر ' + o.num, async () => {
+    const back = Object.assign({}, o, { _loaded: false });
+    try { await Store.saveOrders([back]); } catch (e) { toast('مش قادر أرجّعه: ' + (e.message || e)); return; }
+    DB.orders.push(back); render(); toast('رجع الأوردر ' + o.num);
+  });
+}
+
+async function deleteSettlementFlow(b){
+  const cash = batchStats(b).cash;
+  const snap = { batch: Object.assign({}, b), orders: ordersOfBatch(b.id).map(o => Object.assign({}, o)), cash };
+  const cleared = Object.assign({}, b, { settled_at: null, settled_by: null, settlement_id: null,
+    pending_at_settle: null, company_delivered: null, company_returned: null });
+  const reverted = snap.orders.map(o => Object.assign({}, o, { status: 'out', settled_at: null, settled_by: null, settlement_id: null }));
+  try {
+    await Store.deleteSettlement(b);
+    await Store.saveBatch(cleared);
+    await Store.saveOrders(reverted);
+  } catch (e) { toast('مش قادر أمسح التسوية: ' + (e.message || e)); return; }
+  Object.assign(b, cleared);
+  reverted.forEach(r => { const cur = DB.orders.find(x => x.id === r.id); if (cur) Object.assign(cur, r); });
+  render();
+  toast('اتمسحت تسوية ' + dateLabel(b.date) + ' · الأوردرات رجعت مع الشركة', () => restoreSettlement(snap));
+}
+
+async function restoreSettlement(snap){
+  const b = Object.assign({}, snap.batch);
+  try {
+    await Store.saveBatch(b);
+    if (Store.backend === 'cloud') {
+      const sid = await Store.saveSettlement(b, { expected: snap.cash, received: snap.cash,
+        company_delivered: b.company_delivered, company_returned: b.company_returned, pending_at_settle: b.pending_at_settle });
+      snap.orders.forEach(o => { if (o.status !== 'pending') o.settlement_id = sid; });
+      await Store.saveOrders(snap.orders);
+      await Store.saveReturns(snap.orders.filter(o => o.status === 'returned'), b.id, true);
+    } else {
+      await Store.saveOrders(snap.orders);
+    }
+  } catch (e) { toast('مش قادر أرجّع التسوية: ' + (e.message || e)); return; }
+  const live = batchOf(b.id);
+  if (live) Object.assign(live, b); else DB.batches.push(b);
+  snap.orders.forEach(o => { const cur = DB.orders.find(x => x.id === o.id); if (cur) Object.assign(cur, o); });
+  render(); toast('رجعت تسوية ' + dateLabel(b.date));
+}
 /* ------------------------------ تصدير ------------------------------ */
 function csvCell(v){ const s = String(v == null ? '' : v); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }
-function download(name, text, mime){
+function saveBlob(name, blob){
   try {
-    const blob = new Blob(['\ufeff' + text], { type: mime || 'text/csv;charset=utf-8' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob); a.download = name;
     document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
     return true;
   } catch (e) { return false; }
+}
+function download(name, text, mime){
+  return saveBlob(name, new Blob(['\ufeff' + text], { type: mime || 'text/csv;charset=utf-8' }));
 }
 function showCsv(text, name){
   const host = $('csvOut');
@@ -1853,15 +2192,92 @@ function showCsv(text, name){
     '<textarea class="inp" readonly style="height:200px;font-size:12px;direction:rtl">' + esc(text) + '</textarea></div>';
   host.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
-function exportPending(){
+
+/* --------------------- كاتب إكسل (xlsx) من غير أي مكتبة --------------------- */
+const CRC_TABLE = (() => { const t = new Uint32Array(256);
+  for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1); t[n] = c >>> 0; }
+  return t; })();
+function crc32(u8){ let c = 0xFFFFFFFF; for (let i = 0; i < u8.length; i++) c = CRC_TABLE[(c ^ u8[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+function zipStore(files){
+  const enc = new TextEncoder(), parts = [], central = [];
+  let offset = 0;
+  files.forEach(f => {
+    const nb = enc.encode(f.name), data = f.data, crc = crc32(data);
+    const lh = new Uint8Array(30 + nb.length), lv = new DataView(lh.buffer);
+    lv.setUint32(0, 0x04034b50, true); lv.setUint16(4, 20, true); lv.setUint16(6, 0x0800, true);
+    lv.setUint16(8, 0, true); lv.setUint16(10, 0, true); lv.setUint16(12, 0x5021, true);
+    lv.setUint32(14, crc, true); lv.setUint32(18, data.length, true); lv.setUint32(22, data.length, true);
+    lv.setUint16(26, nb.length, true); lv.setUint16(28, 0, true);
+    lh.set(nb, 30);
+    parts.push(lh, data);
+    const cd = new Uint8Array(46 + nb.length), cv = new DataView(cd.buffer);
+    cv.setUint32(0, 0x02014b50, true); cv.setUint16(4, 20, true); cv.setUint16(6, 20, true);
+    cv.setUint16(8, 0x0800, true); cv.setUint16(10, 0, true); cv.setUint16(12, 0, true);
+    cv.setUint16(14, 0x5021, true); cv.setUint32(16, crc, true);
+    cv.setUint32(20, data.length, true); cv.setUint32(24, data.length, true);
+    cv.setUint16(28, nb.length, true); cv.setUint16(30, 0, true); cv.setUint16(32, 0, true);
+    cv.setUint16(34, 0, true); cv.setUint16(36, 0, true); cv.setUint32(38, 0, true);
+    cv.setUint32(42, offset, true);
+    cd.set(nb, 46);
+    central.push(cd);
+    offset += lh.length + data.length;
+  });
+  const cdSize = central.reduce((s, c) => s + c.length, 0);
+  const end = new Uint8Array(22), ev = new DataView(end.buffer);
+  ev.setUint32(0, 0x06054b50, true); ev.setUint16(8, files.length, true); ev.setUint16(10, files.length, true);
+  ev.setUint32(12, cdSize, true); ev.setUint32(16, offset, true);
+  const out = new Uint8Array(offset + cdSize + 22);
+  let p = 0;
+  parts.forEach(x => { out.set(x, p); p += x.length; });
+  central.forEach(x => { out.set(x, p); p += x.length; });
+  out.set(end, p);
+  return out;
+}
+const xesc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' }[c]));
+const colName = i => { let s = '', n = i; do { s = String.fromCharCode(65 + (n % 26)) + s; n = Math.floor(n / 26) - 1; } while (n >= 0); return s; };
+function xlsxBytes(rows, sheetName){
+  const enc = new TextEncoder();
+  const widths = [];
+  rows.forEach(r => r.forEach((c, i) => { widths[i] = Math.max(widths[i] || 8, Math.min(42, String(c == null ? '' : c).length + 2)); }));
+  const cols = widths.map((w, i) => '<col min="' + (i+1) + '" max="' + (i+1) + '" width="' + w + '" customWidth="1"/>').join('');
+  const body = rows.map((r, ri) => '<row r="' + (ri+1) + '">' + r.map((c, ci) => {
+    const ref = colName(ci) + (ri + 1);
+    if (typeof c === 'number' && isFinite(c)) return '<c r="' + ref + '"><v>' + c + '</v></c>';
+    return '<c r="' + ref + '" t="inlineStr"><is><t xml:space="preserve">' + xesc(c) + '</t></is></c>';
+  }).join('') + '</row>').join('');
+  const head = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+  const sheet = head + '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+    '<sheetViews><sheetView rightToLeft="1" workbookViewId="0"/></sheetViews><cols>' + cols + '</cols><sheetData>' + body + '</sheetData></worksheet>';
+  const wb = head + '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">' +
+    '<sheets><sheet name="' + xesc(String(sheetName || 'Sheet1').slice(0, 28)) + '" sheetId="1" r:id="rId1"/></sheets></workbook>';
+  const wbRels = head + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+    '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/></Relationships>';
+  const rels = head + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+    '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>';
+  const types = head + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+    '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+    '<Default Extension="xml" ContentType="application/xml"/>' +
+    '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>' +
+    '<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>';
+  return zipStore([
+    { name: '[Content_Types].xml', data: enc.encode(types) },
+    { name: '_rels/.rels', data: enc.encode(rels) },
+    { name: 'xl/workbook.xml', data: enc.encode(wb) },
+    { name: 'xl/_rels/workbook.xml.rels', data: enc.encode(wbRels) },
+    { name: 'xl/worksheets/sheet1.xml', data: enc.encode(sheet) }
+  ]);
+}
+function downloadXlsx(name, rows, sheetName){
+  return saveBlob(name, new Blob([xlsxBytes(rows, sheetName)], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
+}
+
+/* ------------------------------ بيانات التصدير ----------------------------- */
+function pendingRows(){
   const rows = [['الأوردر','العميل','الموبايل','المدينة','المبلغ','من دفعة','العمر (يوم)']];
   pendingOrders().forEach(o => rows.push([o.num, o.name, o.phone, o.city, o.amount, o.since || '', ageOf(o)]));
-  const csv = rows.map(r => r.map(csvCell).join(',')).join('\r\n');
-  download('giulia-pending-' + TODAY + '.csv', csv);
-  showCsv(csv, 'قائمة الشركة — قيد الانتظار');
-  toast('اتعمل ملف فيه ' + (rows.length - 1) + ' أوردر');
+  return rows;
 }
-function exportMonth(){
+function monthRows(){
   const key = UI.month || currentMonthKey();
   const rows = [['الدفعة','التاريخ','أوردرات','اتسلّم','مرتجع','قيد','قيمة المسلّم','الكاش','سلّمها','سواها']];
   DB.batches.filter(b => monthKey(b.date) === key).sort((a,b) => a.date < b.date ? -1 : 1).forEach(b => {
@@ -1870,16 +2286,76 @@ function exportMonth(){
       b.settled_at ? (b.pending_at_settle != null ? b.pending_at_settle : s.pending) : s.pending,
       s.deliveredValue, b.settled_at ? s.cash : '', b.handed_by, b.settled_by || '']);
   });
+  return rows;
+}
+function exportPending(){
+  const rows = pendingRows();
   const csv = rows.map(r => r.map(csvCell).join(',')).join('\r\n');
+  download('giulia-pending-' + TODAY + '.csv', csv);
+  showCsv(csv, 'قائمة الشركة — قيد الانتظار');
+  toast('اتعمل ملف فيه ' + (rows.length - 1) + ' أوردر');
+}
+function exportPendingX(){
+  const rows = pendingRows();
+  downloadXlsx('giulia-pending-' + TODAY + '.xlsx', rows, 'قيد الانتظار');
+  toast('اتعمل ملف إكسل فيه ' + (rows.length - 1) + ' أوردر');
+}
+function exportMonth(){
+  const key = UI.month || currentMonthKey();
+  const csv = monthRows().map(r => r.map(csvCell).join(',')).join('\r\n');
   download('giulia-' + key + '.csv', csv);
   showCsv(csv, 'كشف ' + monthName(key));
   toast('اتعمل كشف الشهر');
+}
+function exportMonthX(){
+  const key = UI.month || currentMonthKey();
+  downloadXlsx('giulia-' + key + '.xlsx', monthRows(), monthName(key));
+  toast('اتعمل كشف الشهر إكسل');
 }
 function backup(){
   const data = JSON.stringify({ orders: DB.orders, batches: DB.batches, settings: DB.settings, exported_at: new Date().toISOString() }, null, 1);
   download('giulia-backup-' + TODAY + '.json', data, 'application/json');
   UI.settingsMsg = 'اتنزلت نسخة فيها ' + DB.orders.length + ' أوردر. احتفظ بيها.';
   render();
+}
+
+/* =========================================================================
+   12. الدخول والخروج
+   ========================================================================= */
+function persistSession(user){
+  const base = (Store.backend === 'cloud' && cloudStore.session) ? Object.assign({}, cloudStore.session) : {};
+  base.user = user;
+  LS.set(SES_KEY, base);
+}
+async function boot(){
+  const d = await Store.load();
+  DB.orders = d.orders || [];
+  DB.batches = d.batches || [];
+  DB.settings = Object.assign({}, DEFAULT_SETTINGS, d.settings || {});
+  DB.months = d.months || [];
+  DB.demo = !!d.demo;
+  if (USER && Store.backend === 'cloud' && cloudStore.session && cloudStore.session.user) {
+    if (!USER.name || USER.name === 'الشريك') USER.name = cloudStore.session.user.name || USER.name || 'الشريك';
+    if (!USER.role) USER.role = cloudStore.session.user.role || '';
+  }
+}
+function showLogin(){
+  const t = DB.orders.length ? totals() : null;
+  const stats = $('paneStats');
+  if (stats) stats.style.display = t ? 'flex' : 'none';
+  if (t) {
+    const m = monthsSeries().slice(-1)[0];
+    $('psOrders').textContent = nf(m ? (m.handed || m.orders || 0) : t.handed);
+    $('psDelivered').textContent = nf(t.delivered);
+    $('psPending').textContent = nf(t.pending);
+  }
+  renderAuth();
+}
+function logout(){
+  try { Store.signOut(); } catch (e) {}
+  USER = null; LS.del(SES_KEY);
+  UI.route = 'home'; UI.batchId = null; UI.marks = {}; UI.search = ''; UI.reconId = null;
+  showLogin();
 }
 
 /* =========================================================================
@@ -1952,12 +2428,17 @@ function updateSettleSummary(){
   const list = ordersOfBatch(b.id);
   const counts = { delivered: 0, returned: 0, still: 0 }, sums = { delivered: 0, returned: 0, still: 0 };
   list.forEach(o => { const m = markOf(o); counts[m]++; sums[m] += o.amount; });
-  const cash = sums.delivered - counts.delivered * DB.settings.fee_delivered - counts.returned * DB.settings.fee_return;
+  const cash = sums.delivered - (counts.delivered + counts.returned) * shipFee();
   const host = $('settleSum');
   if (host) host.innerHTML = settleCards(counts, sums, cash);
   const bar = $('settleBar');
-  if (bar) bar.outerHTML = settleBar(counts, cash);
+  if (bar) bar.outerHTML = settleBar(counts, cash, !!b.settled_at);
   updateCoDiff();
+}
+function updateManualTotal(){
+  const el = $('mTotal');
+  if (!el) return;
+  el.textContent = money((Number(UI.man.qty) || 0) * (Number(UI.man.price) || 0));
 }
 function attachDrop(){
   const dz = $('drop'); if (!dz) return;
@@ -1965,16 +2446,24 @@ function attachDrop(){
   ['dragleave','drop'].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.remove('over'); }));
   dz.addEventListener('drop', e => { const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]; if (f) handleFile(f); });
 }
-
 /* =========================================================================
-   14. الدخول: تسجيل / حساب جديد / مساحة عمل / كود الدعوة
+   14. الدخول: حساب المالك / الشريك بالكود / مساحة عمل / كود الدعوة
    ========================================================================= */
-const AUTH = { view: 'login', busy: false, err: '', name: '', email: '', code: '', wsName: 'Giulia' };
+const AUTH = { view: 'login', busy: false, err: '', name: '', email: '', code: '', wsName: 'Giulia', joinOpen: false };
 
-function authField(label, id, type, ph, ltr, extra){
+const EYE_ON = '<svg width="17" height="17" viewBox="0 0 16 16" fill="none"><path d="M1.6 8S3.9 4 8 4s6.4 4 6.4 4S12.1 12 8 12 1.6 8 1.6 8z" stroke="currentColor" stroke-width="1.1"/><circle cx="8" cy="8" r="1.9" stroke="currentColor" stroke-width="1.1"/></svg>';
+const EYE_OFF = '<svg width="17" height="17" viewBox="0 0 16 16" fill="none"><path d="M1.6 8S3.9 4 8 4s6.4 4 6.4 4S12.1 12 8 12 1.6 8 1.6 8z" stroke="currentColor" stroke-width="1.1"/><circle cx="8" cy="8" r="1.9" stroke="currentColor" stroke-width="1.1"/><path d="M2.8 13.2L13.2 2.8" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>';
+const ARROW = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M9.5 3.5L5 8l4.5 4.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+function authField(label, id, type, ph, ltr, extra, value){
   return '<label class="field anim"><span>' + label + '</span>' +
     '<input class="inp" id="' + id + '" type="' + type + '" placeholder="' + ph + '"' + (ltr ? ' dir="ltr"' : '') +
-    (extra || '') + '></label>';
+    (value ? ' value="' + esc(value) + '"' : '') + (extra || '') + '></label>';
+}
+function authPassField(label, id, ph, autocomplete){
+  return '<label class="field pw anim"><span>' + label + '</span>' +
+    '<input class="inp pw" id="' + id + '" type="password" placeholder="' + ph + '" dir="ltr" autocomplete="' + autocomplete + '">' +
+    '<button type="button" class="peye" data-act="pw-toggle" data-target="' + id + '" aria-label="إظهار كلمة السر" title="إظهار كلمة السر">' + EYE_ON + '</button></label>';
 }
 function authHead(kicker, title, sub){
   return '<div class="kicker anim">' + kicker + '</div><h1 class="anim">' + title + '</h1>' +
@@ -1988,20 +2477,35 @@ function renderAuth(){
   let html = '';
 
   if (v === 'login') {
-    html = authHead('Account access', 'تسجيل الدخول',
-        cloud ? 'ادخل بحسابك — المالك أو الشريك بيشوفوا نفس البيانات.' : 'وضع محلي — البيانات على الجهاز بس.')
-      + authField('البريد الإلكتروني', 'aEmail', 'email', 'name@giulia.com', true, ' autocomplete="username"')
-      + authField('كلمة السر', 'aPass', 'password', '••••••••', true, ' autocomplete="current-password"')
-      + '<button class="btn" data-act="auth-submit" style="width:100%;height:52px;margin-top:6px">' + (AUTH.busy ? 'بيدخل...' : 'دخول') + '</button>'
-      + '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:18px;font-size:12.5px;gap:12px">'
-      + '<a href="#" data-act="auth-forgot" style="color:var(--ink2);text-decoration:none">نسيت كلمة السر؟</a>'
-      + (cloud ? '<a href="#" data-act="auth-view" data-v="signup" style="color:var(--burgundy);text-decoration:none">اعمل حساب جديد</a>' : '<span></span>')
-      + '</div>';
+    if (AUTH.joinOpen && cloud) {
+      html = authHead('Join with code', 'الدخول بكود الشريك',
+          'الشريك عمل مساحة جيوليا وبعتلك كود. اكتب الكود واسمك، وهتدخل على طول — من غير إيميل ولا كلمة سر.')
+        + authField('كود الدعوة', 'jCode', 'text', 'a1b2c3d4e5', true, ' autocomplete="off" autocapitalize="none" spellcheck="false"', AUTH.code)
+        + authField('اسمك', 'jName', 'text', 'اسمك زي ما شريكك يعرفه', false, ' autocomplete="name"', AUTH.name)
+        + '<button class="btn" data-act="join-submit" style="width:100%;height:52px;margin-top:6px">' + (AUTH.busy ? 'بيدخل...' : 'دخل بالكود') + '</button>'
+        + '<button class="backlink" data-act="auth-join-back">' + ARROW + 'رجوع لتسجيل الدخول</button>'
+        + '<div class="muted" style="margin-top:18px">الجلسة بتفضل محفوظة على الجهاز ده. لو خرجت، ترجع تدخل بنفس الكود.</div>';
+    } else {
+      html = authHead('Account access', 'تسجيل الدخول',
+          cloud ? 'صاحب الحساب بيدخل بإيمه وكلمة السر. الشريك بيدخل بكود الدعوة.' : 'وضع محلي — البيانات على الجهاز بس.')
+        + authField('البريد الإلكتروني', 'aEmail', 'email', 'name@giulia.com', true, ' autocomplete="username"', AUTH.email)
+        + authPassField('كلمة السر', 'aPass', '••••••••', 'current-password')
+        + '<button class="btn" data-act="auth-submit" style="width:100%;height:52px;margin-top:6px">' + (AUTH.busy ? 'بيدخل...' : 'دخول') + '</button>'
+        + '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:18px;font-size:12.5px;gap:12px">'
+        + '<a href="#" data-act="auth-forgot" style="color:var(--ink2);text-decoration:none">نسيت كلمة السر؟</a>'
+        + (cloud ? '<a href="#" data-act="auth-view" data-v="signup" style="color:var(--ink2);text-decoration:none">أول مرة؟ اعمل حساب المالك</a>' : '<span></span>')
+        + '</div>'
+        + (cloud ? '<div class="or-line">أو</div>'
+          + '<button class="door" data-act="auth-join">'
+          + '<span style="flex:1"><span class="dt">معايا كود من الشريك</span>'
+          + '<span class="ds">لو شريكك عملك مساحة جيوليا وبعتلك كود، دخل من هنا — كود واسمك بس.</span></span>'
+          + '<span class="arr">' + ARROW + '</span></button>' : '');
+    }
   } else if (v === 'signup') {
-    html = authHead('New account', 'حساب جديد', 'اسمك، إيميلك، وكلمة سر. بعد كده تعمل مساحة جيوليا أو تدخل بكود الشريك.')
+    html = authHead('New account', 'حساب المالك', 'اسمك، إيميلك، وكلمة سر. بعد كده تعمل مساحة جيوليا وتاخد كود تديه للشريك.')
       + authField('الاسم', 'aName', 'text', 'عبدالرحمن', false, ' autocomplete="name"')
-      + authField('البريد الإلكتروني', 'aEmail', 'email', 'name@giulia.com', true, ' autocomplete="email"')
-      + authField('كلمة السر', 'aPass', 'password', '٨ حروف على الأقل', false, ' autocomplete="new-password"')
+      + authField('البريد الإلكتروني', 'aEmail', 'email', 'name@giulia.com', true, ' autocomplete="email"', AUTH.email)
+      + authPassField('كلمة السر', 'aPass', '٦ حروف على الأقل', 'new-password')
       + '<button class="btn" data-act="auth-submit" style="width:100%;height:52px;margin-top:6px">' + (AUTH.busy ? 'بيعمل الحساب...' : 'اعمل الحساب') + '</button>'
       + '<div style="margin-top:18px;font-size:12.5px"><a href="#" data-act="auth-view" data-v="login" style="color:var(--ink2);text-decoration:none">عندي حساب — دخول</a></div>';
   } else if (v === 'workspace') {
@@ -2055,6 +2559,38 @@ async function doAuthSubmit(){
   } catch (ex) {
     AUTH.err = (ex && ex.message) ? ex.message : 'مش عارف أدخل.';
     AUTH.busy = false;
+    renderAuth();
+  }
+}
+
+/* الشريك: كود + اسم بس. جلسة مجهولة على قاعدة البيانات، ومن غير إيميل ولا باسورد. */
+async function doJoin(){
+  if (AUTH.busy) return;
+  const code = val('jCode'), name = val('jName');
+  if (!code) { AUTH.err = 'اكتب كود الدعوة اللي شريكك بعته.'; renderAuth(); return; }
+  if (!name) { AUTH.err = 'اكتب اسمك.'; renderAuth(); return; }
+  AUTH.busy = true; AUTH.err = '';
+  renderAuth();
+  try {
+    const ws = await cloudStore.joinAnonymously(code, name);
+    USER = cloudStore.session.user;
+    persistSession(USER);
+    await boot();
+    AUTH.busy = false; AUTH.joinOpen = false;
+    UI.route = 'home';
+    render();
+    toast('دخلت مساحة ' + (ws && ws.name ? ws.name : 'جيوليا'));
+  } catch (ex) {
+    AUTH.busy = false;
+    const m = String((ex && ex.message) || '');
+    if (/anonymous.*(disabled|not enabled)|anonymous_provider_disabled/i.test(m)) {
+      AUTH.err = 'الدخول بالكود لسه مش متفعّل على السيرفر. صاحب المساحة لازم يفعّل Anonymous sign-ins من إعدادات Supabase، وبعدها الكود هيشتغل.';
+    } else if (/invalid invite code/i.test(m)) {
+      AUTH.err = 'الكود غلط. راجع الحروف مع شريكك.';
+    } else {
+      AUTH.err = m || 'مش قادر أدخل بالكود.';
+    }
+    AUTH.code = code; AUTH.name = name;
     renderAuth();
   }
 }
@@ -2119,6 +2655,20 @@ async function onAction(act, el){
       catch (ex) { toast('مش قادر أبعت: ' + ex.message); }
       break;
     }
+    case 'auth-join': AUTH.joinOpen = true; AUTH.err = ''; renderAuth(); break;
+    case 'auth-join-back': AUTH.joinOpen = false; AUTH.err = ''; renderAuth(); break;
+    case 'join-submit': await doJoin(); break;
+    case 'pw-toggle': {
+      const t = $(el.dataset.target);
+      if (!t) break;
+      const show = t.type === 'password';
+      t.type = show ? 'text' : 'password';
+      el.innerHTML = show ? EYE_OFF : EYE_ON;
+      el.setAttribute('aria-label', show ? 'إخفاء كلمة السر' : 'إظهار كلمة السر');
+      el.setAttribute('title', show ? 'إخفاء كلمة السر' : 'إظهار كلمة السر');
+      try { t.focus({ preventScroll: true }); } catch (e) {}
+      break;
+    }
     case 'go-cloud': {
       if (!Store.cloudReady()) { toast('المفتاح مش متظبط في الملف.'); break; }
       Store.setMode('cloud');
@@ -2155,7 +2705,14 @@ async function onAction(act, el){
     case 'ho-none': UI.ho.selected.clear(); UI.ho.carry.clear(); render(); break;
     case 'ho-commit': await commitHandover(); break;
 
-    case 'open-settle': UI.batchId = el.dataset.id; initMarks(); UI.companyD = ''; UI.companyR = ''; UI.route = 'settle'; render(); break;
+    case 'open-settle': {
+      const b = batchOf(el.dataset.id);
+      UI.batchId = el.dataset.id;
+      initMarks(b);
+      UI.companyD = (b && b.company_delivered != null) ? String(b.company_delivered) : '';
+      UI.companyR = (b && b.company_returned != null) ? String(b.company_returned) : '';
+      UI.route = 'settle'; render(); break;
+    }
     case 'close-batch': UI.batchId = null; UI.marks = {}; render(); break;
     case 'mark': {
       UI.marks[el.dataset.id] = el.dataset.s;
@@ -2175,7 +2732,25 @@ async function onAction(act, el){
     case 'recon': UI.reconId = UI.reconId === el.dataset.id ? null : el.dataset.id; render(); break;
 
     case 'export-pending': exportPending(); break;
+    case 'export-pending-x': exportPendingX(); break;
     case 'export-month': exportMonth(); break;
+    case 'export-month-x': exportMonthX(); break;
+
+    case 'undo': {
+      const f = toastUndo; toastUndo = null; clearTimeout(toastTimer);
+      const t = $('toast'); if (t) t.classList.remove('on');
+      if (f) await f();
+      break;
+    }
+    case 'manual-save': await saveManual(); break;
+    case 'manual-cancel': UI.man = blankManual(); render(); break;
+    case 'manual-edit': editManual(el.dataset.id); break;
+    case 'order-del': await deleteOrder(el.dataset.id); break;
+    case 'settle-del': {
+      const b = batchOf(el.dataset.id);
+      if (b) await deleteSettlementFlow(b);
+      break;
+    }
     case 'backup': backup(); break;
     case 'wipe-demo':
       if (confirm('هتمسح البيانات التجريبية كلها وتفضل فاضي لحد ما تستورد ملف شوبيفاي. تمام؟')) {
@@ -2215,6 +2790,16 @@ document.addEventListener('click', async (e) => {
   if (nav) { UI.route = nav.dataset.route; UI.search = ''; render(); return; }
   if (e.target.closest('#btnSettings')) { UI.route = 'settings'; UI.settingsMsg = ''; render(); return; }
   if (e.target.closest('#btnOut')) { logout(); return; }
+  const rp = e.target.closest('tr[data-rowpick]');
+  if (rp && !e.target.closest('button')) {
+    const id = rp.dataset.rowpick, set = rp.dataset.rowkind === 'carry' ? UI.ho.carry : UI.ho.selected;
+    if (set.has(id)) set.delete(id); else set.add(id);
+    const cb = rp.querySelector('input[type=checkbox]');
+    if (cb) cb.checked = set.has(id);
+    rp.classList.toggle('sel', set.has(id));
+    updateHoSummary();
+    return;
+  }
   const el = e.target.closest('[data-act]');
   if (!el) return;
   if (el.tagName === 'INPUT') return;
@@ -2225,12 +2810,17 @@ document.addEventListener('click', async (e) => {
 
 document.addEventListener('change', async (e) => {
   const id = e.target.id;
-  if (id === 'setFeeD' || id === 'setFeeR' || id === 'setOwner' || id === 'setPartner' || id === 'setCompany') {
-    const patch = { fee_delivered: Number(val('setFeeD')) || 0, fee_return: Number(val('setFeeR')) || 0,
-      owner_name: val('setOwner') || DEFAULT_SETTINGS.owner_name, partner_name: val('setPartner') || DEFAULT_SETTINGS.partner_name,
-      company_name: val('setCompany') || DEFAULT_SETTINGS.company_name };
+  const act = e.target.dataset && e.target.dataset.act;
+  if (act === 'ho-pick' || act === 'ho-carry') { await onAction(act, e.target); return; }
+  if (id === 'setFee' || id === 'setOwner' || id === 'setPartner' || id === 'setCompany') {
+    const patch = {};
+    if ($('setFee')) patch.fee_shipping = val('setFee') === '' ? shipFee() : Math.max(0, Number(val('setFee')) || 0);
+    if ($('setOwner')) patch.owner_name = val('setOwner') || DEFAULT_SETTINGS.owner_name;
+    if ($('setPartner')) patch.partner_name = val('setPartner') || DEFAULT_SETTINGS.partner_name;
+    if ($('setCompany')) patch.company_name = val('setCompany') || DEFAULT_SETTINGS.company_name;
     Object.assign(DB.settings, patch);
     try { await Store.saveSettings(patch); toast('اتحفظت الإعدادات'); } catch (ex) { toast('مش قادر أحفظ: ' + ex.message); }
+    if (id === 'setFee' || id === 'setCompany') render();
   }
 });
 
@@ -2242,6 +2832,10 @@ document.addEventListener('input', (e) => {
   if (id === 'hoNote') { UI.ho.note = e.target.value; return; }
   if (id === 'coD') { UI.companyD = e.target.value; updateCoDiff(); return; }
   if (id === 'coR') { UI.companyR = e.target.value; updateCoDiff(); return; }
+  if (id === 'jCode') { AUTH.code = e.target.value; return; }
+  if (id === 'jName') { AUTH.name = e.target.value; return; }
+  if (id === 'aEmail') { AUTH.email = e.target.value; return; }
+  if (MAN_MAP[id]) { UI.man[MAN_MAP[id]] = e.target.value; if (id === 'mQty' || id === 'mPrice') updateManualTotal(); return; }
 });
 
 let rz = null;
@@ -2267,7 +2861,7 @@ document.addEventListener('keydown', (e) => {
   if (e.key !== 'Enter') return;
   const t = e.target;
   if (!t || !t.closest || !t.closest('#login')) return;
-  if (t.tagName === 'INPUT') { e.preventDefault(); doAuthSubmit(); }
+  if (t.tagName === 'INPUT') { e.preventDefault(); if (AUTH.joinOpen && AUTH.view === 'login') doJoin(); else doAuthSubmit(); }
 });
 document.getElementById('file').addEventListener('change', (e) => {
   const f = e.target.files && e.target.files[0];
